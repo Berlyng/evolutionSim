@@ -15,4 +15,10 @@
 | 18 | Exploración, colonización e interacción entre civilizaciones. |
 | 19 | Detectar hitos, exportar datos y cronologías, escribir guiones trazables e integrar ElevenLabs, Higgsfield y FFmpeg. |
 
-Sólo 8.0 está autorizada. Cada transición requerirá sus propias hipótesis, criterios y autorización.
+La autorización actual llega a 8.1.0. Cada transición requerirá sus propias hipótesis, criterios y autorización.
+
+## Desglose de 8.1
+
+8.1.0 caracterización avanzada → 8.1.1 separación de estadísticas y telemetría → 8.1.2 presentación y consola → 8.1.3 encapsulación del estado → 8.1.4 unificación de operaciones biológicas duplicadas → 8.1.5 modularización del ciclo → 8.1.6 validación integral y rendimiento → 8.1.7 resolución independiente de incidencias científicas.
+
+Cada subfase requiere autorización, rama, incidencia, pruebas y PR propios. [Dependencias y reversión](../Architecture/REFACTORING_PLAN_8_1.md).
