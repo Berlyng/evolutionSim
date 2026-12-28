@@ -12,7 +12,7 @@ public static class ProjectionTrace
         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals
     };
 
-    public static void Record(string path, int seed, bool fast, int limit, int until)
+    public static void Record(string path, int seed, bool fast, int limit, int until, bool finish = false)
     {
         if (until < 1 || until > limit) throw new ArgumentOutOfRangeException(nameof(until));
         var observer = new Observer(SimulationConfig.Default with
@@ -45,6 +45,54 @@ public static class ProjectionTrace
             observer.Advance();
         }
         CsvStatisticsExporter.Export(samples, path + ".csv");
+        if (finish)
+        {
+            while (observer.Engine.CanStep) observer.Advance();
+            File.WriteAllText(path + ".end", JsonSerializer.Serialize(new
+            {
+                seed, observer.State.CurrentCycle, Population = observer.State.Population.Count,
+                Species = observer.State.DetectedSpecies.Count
+            }));
+        }
+    }
+
+    // Independently recorded modes use the same chain as Campaign.Run.
+    public static void VerifyModes(string normal, string fast, string trajectory, int until)
+    {
+        static string Hash(string value) => Convert.ToHexString(
+            System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value)));
+
+        using var a = File.OpenText(normal);
+        using var b = File.OpenText(fast);
+        var checkpoints = File.ReadLines(trajectory).Skip(1).Select(line => line.Split(','))
+            .ToDictionary(row => int.Parse(row[0]), row => row[1]);
+        string chain = "";
+        for (int cycle = 0; cycle <= until; cycle++)
+        {
+            using var left = JsonDocument.Parse(a.ReadLine() ?? throw new EndOfStreamException());
+            using var right = JsonDocument.Parse(b.ReadLine() ?? throw new EndOfStreamException());
+            var x = left.RootElement;
+            var y = right.RootElement;
+            if (x.GetProperty("fast").GetBoolean() || !y.GetProperty("fast").GetBoolean() ||
+                x.GetProperty("cycle").GetInt32() != cycle)
+                throw new InvalidDataException($"Invalid routes or index at {cycle}");
+            foreach (string key in new[] { "seed", "limit", "cycle", "Population", "Environment", "Common", "Census", "History", "CanStep" })
+            {
+                var value = x.GetProperty(key);
+                if (value.GetRawText() != y.GetProperty(key).GetRawText())
+                    throw new InvalidDataException($"C{cycle} {key}");
+                if (key is "seed" or "limit" or "cycle") continue;
+                chain = Hash(JsonSerializer.Serialize(chain + (key == "Population" ? value.GetString() : Hash(value.GetRawText()))));
+            }
+            if (cycle % 25 == 0 || cycle == until)
+            {
+                if (checkpoints[cycle] != chain) throw new InvalidDataException($"C{cycle} historic chain");
+                if (cycle == 1000 || cycle == 1600)
+                    Console.WriteLine($"C{cycle} N={x.GetProperty("Result").GetProperty("Population")} Species={x.GetProperty("Census").GetProperty("Display").GetArrayLength()}");
+            }
+        }
+        if (a.ReadLine() != null || b.ReadLine() != null) throw new InvalidDataException("Unexpected extra rows");
+        Console.WriteLine($"States={until + 1}");
     }
 
     public static int Compare(string before, string after, string report)
