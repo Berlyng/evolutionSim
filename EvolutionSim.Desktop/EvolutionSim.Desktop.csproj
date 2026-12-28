@@ -17,6 +17,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="MainWindow.xml.cs;App.xml.cs" />
     <ProjectReference Include="..\EvolutionSim\EvolutionSim.csproj" />
   </ItemGroup>
 

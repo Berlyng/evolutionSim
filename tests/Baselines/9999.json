@@ -1,0 +1,666 @@
+{
+  "commit": "978bf63cf27e54baaecdf840358ead33227c1d83",
+  "Runtime": "10.0.16",
+  "Platform": "Microsoft Windows 10.0.19045",
+  "Arch": "X64",
+  "Data": {
+    "Format": 1,
+    "seed": 9999,
+    "config": {
+      "RandomSeed": 9999,
+      "InitialPopulation": 1000,
+      "Cycles": 1000,
+      "InitialOrganismEnergy": 50,
+      "EnergyPerFoodUnit": 20,
+      "ReproductionThreshold": 90,
+      "ReproductionCostPerParent": 25,
+      "ChildInitialEnergy": 30,
+      "SpeciesDetectionInterval": 25,
+      "MetabolicEfficiencyEcologicalCoupling": 0.125,
+      "FastExperimentMode": false,
+      "ThermalRegulationEcologicalCoupling": 0.125,
+      "BodySizeEcologicalCoupling": 0,
+      "LocomotionEcologicalCoupling": 0,
+      "FeedingSpecializationEcologicalCoupling": 0
+    },
+    "points": [
+      {
+        "CurrentCycle": 0,
+        "Population": 1000,
+        "births": 0,
+        "deaths": 0,
+        "Energy": 50,
+        "SpeedSD": 0.11515873481242263,
+        "Thermal": 0,
+        "Metabolic": 0,
+        "Species": [
+          {
+            "SpeciesId": 1,
+            "ParentSpeciesId": null,
+            "FirstDetectedCycle": 0,
+            "Population": 1000,
+            "AverageDistanceToCentroid": 0.20081465054742992
+          }
+        ],
+        "Regions": [
+          {
+            "Id": 0,
+            "Name": "Valle Central",
+            "Temperature": 24,
+            "Population": 1000,
+            "Plants": [
+              {
+                "Id": 0,
+                "Biomass": 9166.666666666668,
+                "RootBiomass": 5500,
+                "SeedBank": 3666.666666666667
+              },
+              {
+                "Id": 1,
+                "Biomass": 8333.333333333334,
+                "RootBiomass": 5000,
+                "SeedBank": 3333.3333333333335
+              },
+              {
+                "Id": 2,
+                "Biomass": 7500.000000000001,
+                "RootBiomass": 4500,
+                "SeedBank": 3000
+              }
+            ]
+          },
+          {
+            "Id": 1,
+            "Name": "Bosque Frio",
+            "Temperature": 16,
+            "Population": 0,
+            "Plants": [
+              {
+                "Id": 3,
+                "Biomass": 9600,
+                "RootBiomass": 6000,
+                "SeedBank": 3600
+              },
+              {
+                "Id": 4,
+                "Biomass": 10666.666666666666,
+                "RootBiomass": 6666.666666666667,
+                "SeedBank": 4000
+              },
+              {
+                "Id": 5,
+                "Biomass": 11733.333333333334,
+                "RootBiomass": 7333.333333333334,
+                "SeedBank": 4400
+              }
+            ]
+          },
+          {
+            "Id": 2,
+            "Name": "Llanura Calida",
+            "Temperature": 32,
+            "Population": 0,
+            "Plants": [
+              {
+                "Id": 6,
+                "Biomass": 3800,
+                "RootBiomass": 3166.6666666666665,
+                "SeedBank": 2533.333333333333
+              },
+              {
+                "Id": 7,
+                "Biomass": 4400,
+                "RootBiomass": 3666.666666666667,
+                "SeedBank": 2933.3333333333335
+              },
+              {
+                "Id": 8,
+                "Biomass": 3800,
+                "RootBiomass": 3166.6666666666665,
+                "SeedBank": 2533.333333333333
+              }
+            ]
+          }
+        ],
+        "Carcass": 0,
+        "SpeciesHistoryEvents": null,
+        "Phylogeny": null,
+        "BiologicalHash": "1502A4A0363BA79D9493867B4552C0C1AEAED4902598CDF82CC56D3F838C5808"
+      },
+      {
+        "CurrentCycle": 10,
+        "Population": 1050,
+        "births": 62,
+        "deaths": 12,
+        "Energy": 69.14123537305602,
+        "SpeedSD": 0.11492209986342852,
+        "Thermal": 0,
+        "Metabolic": 0,
+        "Species": [
+          {
+            "SpeciesId": 1,
+            "ParentSpeciesId": null,
+            "FirstDetectedCycle": 0,
+            "Population": 1000,
+            "AverageDistanceToCentroid": 0.20081465054742992
+          }
+        ],
+        "Regions": [
+          {
+            "Id": 0,
+            "Name": "Valle Central",
+            "Temperature": 24.992706570026883,
+            "Population": 1027,
+            "Plants": [
+              {
+                "Id": 0,
+                "Biomass": 12768.766277744291,
+                "RootBiomass": 6343.073180236918,
+                "SeedBank": 5609.964146559556
+              },
+              {
+                "Id": 1,
+                "Biomass": 11041.013462652314,
+                "RootBiomass": 5738.400380234191,
+                "SeedBank": 4948.607959988614
+              },
+              {
+                "Id": 2,
+                "Biomass": 9308.700823584704,
+                "RootBiomass": 5135.293462120206,
+                "SeedBank": 4315.378194842611
+              }
+            ]
+          },
+          {
+            "Id": 1,
+            "Name": "Bosque Frio",
+            "Temperature": 17.57451487080237,
+            "Population": 23,
+            "Plants": [
+              {
+                "Id": 3,
+                "Biomass": 14487.964443625362,
+                "RootBiomass": 6933.101656917196,
+                "SeedBank": 5697.261111155094
+              },
+              {
+                "Id": 4,
+                "Biomass": 16307.577383524393,
+                "RootBiomass": 7718.91343239639,
+                "SeedBank": 6505.107827301603
+              },
+              {
+                "Id": 5,
+                "Biomass": 18168.581600897793,
+                "RootBiomass": 8508.352936308132,
+                "SeedBank": 7352.410309037209
+              }
+            ]
+          },
+          {
+            "Id": 2,
+            "Name": "Llanura Calida",
+            "Temperature": 33.7326864258849,
+            "Population": 0,
+            "Plants": [
+              {
+                "Id": 6,
+                "Biomass": 5902.132294862994,
+                "RootBiomass": 3496.9070267877714,
+                "SeedBank": 3070.5663974797144
+              },
+              {
+                "Id": 7,
+                "Biomass": 7036.169966618608,
+                "RootBiomass": 4060.7818104329945,
+                "SeedBank": 3629.999443159338
+              },
+              {
+                "Id": 8,
+                "Biomass": 5902.132294862994,
+                "RootBiomass": 3496.9070267877714,
+                "SeedBank": 3070.5663974797144
+              }
+            ]
+          }
+        ],
+        "Carcass": 3.4379697860852785,
+        "SpeciesHistoryEvents": [
+          {
+            "Cycle": 0,
+            "Type": "AncestralSpeciesEstablished",
+            "SpeciesId": 1,
+            "RelatedSpeciesId": null,
+            "Description": "S1 queda registrada como especie ancestral."
+          }
+        ],
+        "Phylogeny": {
+          "CurrentCycle": 10,
+          "MaximumDepth": 0,
+          "RootSpeciesIds": [
+            1
+          ],
+          "Nodes": [
+            {
+              "SpeciesId": 1,
+              "ParentSpeciesId": null,
+              "Depth": 0,
+              "FirstObservedCycle": 0,
+              "ConfirmedCycle": 0,
+              "LastConfirmedCycle": 0,
+              "EndCycle": null,
+              "IsActive": true,
+              "LatestPopulation": 1000,
+              "PeakPopulation": 1000,
+              "DirectDescendantCount": 0
+            }
+          ],
+          "Edges": []
+        },
+        "BiologicalHash": "6C6DBAA1D632C906D8F2803679AAA96449466E56AF27B90779A092A3E31D8AE4"
+      },
+      {
+        "CurrentCycle": 100,
+        "Population": 5371,
+        "births": 9504,
+        "deaths": 5133,
+        "Energy": 73.31330427396159,
+        "SpeedSD": 0.09186529243684,
+        "Thermal": 9.523942489107028E-06,
+        "Metabolic": 3.179637531130165E-05,
+        "Species": [
+          {
+            "SpeciesId": 1,
+            "ParentSpeciesId": null,
+            "FirstDetectedCycle": 0,
+            "Population": 5371,
+            "AverageDistanceToCentroid": 0.18795318425466417
+          }
+        ],
+        "Regions": [
+          {
+            "Id": 0,
+            "Name": "Valle Central",
+            "Temperature": 22.24015158989344,
+            "Population": 3698,
+            "Plants": [
+              {
+                "Id": 0,
+                "Biomass": 9097.351802947742,
+                "RootBiomass": 9166.666666666668,
+                "SeedBank": 18333.333333333336
+              },
+              {
+                "Id": 1,
+                "Biomass": 6642.232893597939,
+                "RootBiomass": 8333.333333333334,
+                "SeedBank": 13632.910685882727
+              },
+              {
+                "Id": 2,
+                "Biomass": 5439.142170933511,
+                "RootBiomass": 7500.000000000001,
+                "SeedBank": 11059.558198828943
+              }
+            ]
+          },
+          {
+            "Id": 1,
+            "Name": "Bosque Frio",
+            "Temperature": 13.378276274729709,
+            "Population": 1673,
+            "Plants": [
+              {
+                "Id": 3,
+                "Biomass": 12351.77584828405,
+                "RootBiomass": 9000,
+                "SeedBank": 18000
+              },
+              {
+                "Id": 4,
+                "Biomass": 16240.13528935795,
+                "RootBiomass": 10000,
+                "SeedBank": 20000
+              },
+              {
+                "Id": 5,
+                "Biomass": 18275.49634732369,
+                "RootBiomass": 11000,
+                "SeedBank": 22000
+              }
+            ]
+          },
+          {
+            "Id": 2,
+            "Name": "Llanura Calida",
+            "Temperature": 29.070588188238073,
+            "Population": 0,
+            "Plants": [
+              {
+                "Id": 6,
+                "Biomass": 7916.666666666667,
+                "RootBiomass": 5700,
+                "SeedBank": 12666.666666666666
+              },
+              {
+                "Id": 7,
+                "Biomass": 9166.666666666668,
+                "RootBiomass": 6600.000000000001,
+                "SeedBank": 14666.666666666668
+              },
+              {
+                "Id": 8,
+                "Biomass": 7916.666666666667,
+                "RootBiomass": 5700,
+                "SeedBank": 12666.666666666666
+              }
+            ]
+          }
+        ],
+        "Carcass": 821.188349418005,
+        "SpeciesHistoryEvents": [
+          {
+            "Cycle": 0,
+            "Type": "AncestralSpeciesEstablished",
+            "SpeciesId": 1,
+            "RelatedSpeciesId": null,
+            "Description": "S1 queda registrada como especie ancestral."
+          }
+        ],
+        "Phylogeny": {
+          "CurrentCycle": 100,
+          "MaximumDepth": 0,
+          "RootSpeciesIds": [
+            1
+          ],
+          "Nodes": [
+            {
+              "SpeciesId": 1,
+              "ParentSpeciesId": null,
+              "Depth": 0,
+              "FirstObservedCycle": 0,
+              "ConfirmedCycle": 0,
+              "LastConfirmedCycle": 100,
+              "EndCycle": null,
+              "IsActive": true,
+              "LatestPopulation": 5371,
+              "PeakPopulation": 5371,
+              "DirectDescendantCount": 0
+            }
+          ],
+          "Edges": []
+        },
+        "BiologicalHash": "99676CBABB802F0CB6EC749435A1833B1B0185449F90145D373DE7162EA20457"
+      },
+      {
+        "CurrentCycle": 500,
+        "Population": 12766,
+        "births": 97456,
+        "deaths": 85690,
+        "Energy": 70.3417090891939,
+        "SpeedSD": 0.04852318462414554,
+        "Thermal": -4.54799887773608E-06,
+        "Metabolic": 0.0001733266500150594,
+        "Species": [
+          {
+            "SpeciesId": 1,
+            "ParentSpeciesId": null,
+            "FirstDetectedCycle": 0,
+            "Population": 12766,
+            "AverageDistanceToCentroid": 0.1944818233684973
+          }
+        ],
+        "Regions": [
+          {
+            "Id": 0,
+            "Name": "Valle Central",
+            "Temperature": 25.731554010344222,
+            "Population": 5156,
+            "Plants": [
+              {
+                "Id": 0,
+                "Biomass": 8035.194716827358,
+                "RootBiomass": 9166.666666666668,
+                "SeedBank": 17053.077689458623
+              },
+              {
+                "Id": 1,
+                "Biomass": 6055.244984462985,
+                "RootBiomass": 8333.333333333334,
+                "SeedBank": 13514.35084860911
+              },
+              {
+                "Id": 2,
+                "Biomass": 5001.525376128249,
+                "RootBiomass": 7500.000000000001,
+                "SeedBank": 11130.032147895525
+              }
+            ]
+          },
+          {
+            "Id": 1,
+            "Name": "Bosque Frio",
+            "Temperature": 18.404801067511787,
+            "Population": 7306,
+            "Plants": [
+              {
+                "Id": 3,
+                "Biomass": 5966.632640531818,
+                "RootBiomass": 9000,
+                "SeedBank": 14631.955213027999
+              },
+              {
+                "Id": 4,
+                "Biomass": 7325.835133805192,
+                "RootBiomass": 10000,
+                "SeedBank": 17979.67745860301
+              },
+              {
+                "Id": 5,
+                "Biomass": 9179.702753904845,
+                "RootBiomass": 11000,
+                "SeedBank": 21973.6620669598
+              }
+            ]
+          },
+          {
+            "Id": 2,
+            "Name": "Llanura Calida",
+            "Temperature": 34.94578959132275,
+            "Population": 304,
+            "Plants": [
+              {
+                "Id": 6,
+                "Biomass": 7813.828056001475,
+                "RootBiomass": 5700,
+                "SeedBank": 12666.666666666666
+              },
+              {
+                "Id": 7,
+                "Biomass": 9103.2803401241,
+                "RootBiomass": 6600.000000000001,
+                "SeedBank": 14666.666666666668
+              },
+              {
+                "Id": 8,
+                "Biomass": 7837.371707901776,
+                "RootBiomass": 5700,
+                "SeedBank": 12666.666666666666
+              }
+            ]
+          }
+        ],
+        "Carcass": 896.6611373537517,
+        "SpeciesHistoryEvents": [
+          {
+            "Cycle": 0,
+            "Type": "AncestralSpeciesEstablished",
+            "SpeciesId": 1,
+            "RelatedSpeciesId": null,
+            "Description": "S1 queda registrada como especie ancestral."
+          }
+        ],
+        "Phylogeny": {
+          "CurrentCycle": 500,
+          "MaximumDepth": 0,
+          "RootSpeciesIds": [
+            1
+          ],
+          "Nodes": [
+            {
+              "SpeciesId": 1,
+              "ParentSpeciesId": null,
+              "Depth": 0,
+              "FirstObservedCycle": 0,
+              "ConfirmedCycle": 0,
+              "LastConfirmedCycle": 500,
+              "EndCycle": null,
+              "IsActive": true,
+              "LatestPopulation": 12766,
+              "PeakPopulation": 12766,
+              "DirectDescendantCount": 0
+            }
+          ],
+          "Edges": []
+        },
+        "BiologicalHash": "BBEB227A9582CAD024B59C3B4CCB9B8382138A34062651B7799DEC270CDFB950"
+      },
+      {
+        "CurrentCycle": 1000,
+        "Population": 12120,
+        "births": 171372,
+        "deaths": 160252,
+        "Energy": 55.84378375462666,
+        "SpeedSD": 0.054137893280461244,
+        "Thermal": 2.2017019088935096E-05,
+        "Metabolic": 0.0010183381177658105,
+        "Species": [
+          {
+            "SpeciesId": 1,
+            "ParentSpeciesId": null,
+            "FirstDetectedCycle": 0,
+            "Population": 12120,
+            "AverageDistanceToCentroid": 0.20176448734100175
+          }
+        ],
+        "Regions": [
+          {
+            "Id": 0,
+            "Name": "Valle Central",
+            "Temperature": 25.607609235087015,
+            "Population": 2809,
+            "Plants": [
+              {
+                "Id": 0,
+                "Biomass": 3994.56901961117,
+                "RootBiomass": 8917.034967436977,
+                "SeedBank": 15370.925181068047
+              },
+              {
+                "Id": 1,
+                "Biomass": 3143.8239849911743,
+                "RootBiomass": 8015.665569025295,
+                "SeedBank": 12276.250189378046
+              },
+              {
+                "Id": 2,
+                "Biomass": 2648.495579547891,
+                "RootBiomass": 7168.248105210784,
+                "SeedBank": 10354.402158319384
+              }
+            ]
+          },
+          {
+            "Id": 1,
+            "Name": "Bosque Frio",
+            "Temperature": 18.584590856128898,
+            "Population": 8104,
+            "Plants": [
+              {
+                "Id": 3,
+                "Biomass": 1172.5250203145902,
+                "RootBiomass": 8778.690827449109,
+                "SeedBank": 15893.704235959493
+              },
+              {
+                "Id": 4,
+                "Biomass": 884.2027067437364,
+                "RootBiomass": 9751.366270623885,
+                "SeedBank": 17944.402357605824
+              },
+              {
+                "Id": 5,
+                "Biomass": 769.6733121567681,
+                "RootBiomass": 10888.580629793436,
+                "SeedBank": 20746.496734919947
+              }
+            ]
+          },
+          {
+            "Id": 2,
+            "Name": "Llanura Calida",
+            "Temperature": 35.10764345220887,
+            "Population": 1207,
+            "Plants": [
+              {
+                "Id": 6,
+                "Biomass": 6263.998396203553,
+                "RootBiomass": 5700,
+                "SeedBank": 12552.172835449675
+              },
+              {
+                "Id": 7,
+                "Biomass": 7642.682527351732,
+                "RootBiomass": 6600.000000000001,
+                "SeedBank": 14666.666666666668
+              },
+              {
+                "Id": 8,
+                "Biomass": 5989.767467564107,
+                "RootBiomass": 5700,
+                "SeedBank": 12666.666666666666
+              }
+            ]
+          }
+        ],
+        "Carcass": 4367.688589687121,
+        "SpeciesHistoryEvents": [
+          {
+            "Cycle": 0,
+            "Type": "AncestralSpeciesEstablished",
+            "SpeciesId": 1,
+            "RelatedSpeciesId": null,
+            "Description": "S1 queda registrada como especie ancestral."
+          }
+        ],
+        "Phylogeny": {
+          "CurrentCycle": 1000,
+          "MaximumDepth": 0,
+          "RootSpeciesIds": [
+            1
+          ],
+          "Nodes": [
+            {
+              "SpeciesId": 1,
+              "ParentSpeciesId": null,
+              "Depth": 0,
+              "FirstObservedCycle": 0,
+              "ConfirmedCycle": 0,
+              "LastConfirmedCycle": 1000,
+              "EndCycle": null,
+              "IsActive": true,
+              "LatestPopulation": 12120,
+              "PeakPopulation": 12766,
+              "DirectDescendantCount": 0
+            }
+          ],
+          "Edges": []
+        },
+        "BiologicalHash": "EADAD533570665DFDCF86BA67C4411D7E9D5D3D921C17900C8DDB47815C56E28"
+      }
+    ],
+    "End": "limit",
+    "CurrentCycle": 1000
+  }
+}
