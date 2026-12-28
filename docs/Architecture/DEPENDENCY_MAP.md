@@ -37,3 +37,16 @@ flowchart TD
 ```
 
 Sin ciclo de referencias de proyectos. Los imports revisados no muestran un ciclo entre esos módulos del núcleo. La dependencia de presentación persiste en los textos construidos por Step y los impresores dentro de Statistics. El controlador recibe una función de creación, lo que permite Reset sin conocer al host.
+
+## Cambios de 8.1.1
+
+```mermaid
+flowchart TD
+    E[SimulationEngine] --> C[CohortStatisticsMapper]
+    E --> P[PopulationStatisticsMapper]
+    C --> S[Registros de SimulationStepResult]
+    P --> S
+    E --> R[Calculadores y trackers existentes]
+```
+
+Los mapas dependen de registros de entrada y salida dentro del mismo ensamblado. No reciben SimulationSystems, SimulationState, generadores, consola ni referencias al motor. Se mantienen las dependencias de SimulationEngine de los sistemas que capturan y actualizan las estadísticas.
