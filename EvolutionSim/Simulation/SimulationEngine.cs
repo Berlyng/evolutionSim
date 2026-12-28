@@ -1866,13 +1866,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapLocomotionCohort(
+                            CohortStatisticsMapper.MapLocomotionCohort(
                                 locomotionDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapLocomotionCohort(
+                            CohortStatisticsMapper.MapLocomotionCohort(
                                 locomotionDiagnostics
                                     .Parents
                             ),
@@ -1890,12 +1890,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapLocomotionCohort(
+                                                CohortStatisticsMapper.MapLocomotionCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapLocomotionCohort(
+                                                CohortStatisticsMapper.MapLocomotionCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -4274,54 +4274,6 @@ public sealed class SimulationEngine
     }
 
 
-    private static SimulationLocomotionCohortStepResult
-        MapLocomotionCohort(
-            LocomotionCohortDiagnostics cohort)
-    {
-        return new SimulationLocomotionCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AverageActivityCostMultiplier:
-                cohort.AverageActivityCostMultiplier,
-
-            AverageBaseActivityCost:
-                cohort.AverageBaseActivityCost,
-
-            AverageActivityCost:
-                cohort.AverageActivityCost,
-
-            AverageBasalMetabolicCost:
-                cohort.AverageBasalMetabolicCost,
-
-            AverageEnergyCost:
-                cohort.AverageEnergyCost,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
 
 
 

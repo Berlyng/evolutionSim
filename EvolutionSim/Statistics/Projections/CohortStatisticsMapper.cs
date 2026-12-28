@@ -126,4 +126,53 @@ internal static class CohortStatisticsMapper
                 cohort.P90Modifier
         );
     }
+
+    internal static SimulationLocomotionCohortStepResult
+        MapLocomotionCohort(
+            LocomotionCohortDiagnostics cohort)
+    {
+        return new SimulationLocomotionCohortStepResult(
+            Name:
+                cohort.Name,
+
+            Count:
+                cohort.Count,
+
+            Beneficial:
+                cohort.Beneficial,
+
+            Detrimental:
+                cohort.Detrimental,
+
+            Neutral:
+                cohort.Neutral,
+
+            AverageModifier:
+                cohort.AverageModifier,
+
+            AverageActivityCostMultiplier:
+                cohort.AverageActivityCostMultiplier,
+
+            AverageBaseActivityCost:
+                cohort.AverageBaseActivityCost,
+
+            AverageActivityCost:
+                cohort.AverageActivityCost,
+
+            AverageBasalMetabolicCost:
+                cohort.AverageBasalMetabolicCost,
+
+            AverageEnergyCost:
+                cohort.AverageEnergyCost,
+
+            P10Modifier:
+                cohort.P10Modifier,
+
+            P50Modifier:
+                cohort.P50Modifier,
+
+            P90Modifier:
+                cohort.P90Modifier
+        );
+    }
 }
