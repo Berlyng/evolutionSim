@@ -1,0 +1,49 @@
+name: EvolutionSim
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      extended:
+        description: Ejecutar regresión completa y mediciones de 100 y 1000 ciclos
+        type: boolean
+        default: false
+      ten_thousand:
+        description: Medir 10000 ciclos en modo rápido
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore EvolutionSim.slnx
+      - run: dotnet build EvolutionSim.slnx -c Release --no-restore
+      - name: Pruebas rápidas
+        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter "Category!=Long&Category!=Regression" --logger "trx;LogFileName=fast.trx" --results-directory results
+      - name: Referencias cortas
+        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter Category=Regression --logger "trx;LogFileName=regression.trx" --results-directory results
+      - if: inputs.extended
+        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter Category=Long --logger "trx;LogFileName=long.trx" --results-directory results
+      - if: inputs.extended || inputs.ten_thousand
+        run: dotnet build tests/Audit -c Release
+      - if: inputs.extended
+        run: dotnet run --no-build -c Release --project tests/Audit -- bench > results/benchmark.csv
+      - if: inputs.ten_thousand
+        run: dotnet run --no-build -c Release --project tests/Audit -- long > results/long.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados
+          path: results/
+          if-no-files-found: warn
