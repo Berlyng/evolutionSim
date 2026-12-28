@@ -1,0 +1,9 @@
+# Tres distancias distintas
+
+GeneticDistanceCalculator recorre GeneticDistanceOrder y calcula d = √(Σ((aᵢ−bᵢ)/escalaᵢ)²/11). Los denominadores de velocidad, tamaño, metabolismo, óptimo térmico y tolerancia son 0.50, 0.75, 0.50, 8 y 4. Los de adaptación cárnica, impulso depredador, exploración, tolerancia al riesgo, carroñeo y selectividad son 0.30. La compatibilidad genética es exp(−0.7 d²).
+
+EcologicalMateSimilarityCalculator compara óptimo, tolerancia, adaptación cárnica, depredación y carroñeo con escalas 6, 3.5, 0.30, 0.30, 0.30 y pesos 0.45, 0.20, 0.15, 0.10, 0.10. La similitud es exp(−1.20 · suma ponderada de cuadrados normalizados). Se eleva a tres veces la selectividad media acotada a [0,1]. Se acota la preferencia a [0.05,1] y se multiplica por la compatibilidad genética. Se usa tanto al seleccionar pareja como al clasificar. La contribución térmica y alimentaria aparece en ambas partes. La geografía no entra como distancia.
+
+Los loci estructurales afectan la expresión pero no se incluyen en d. La prueba DistanceUsesScaledGeneticTraitsAndIgnoresStructuralLoci mantiene d=0 ante un cambio de expresión. El perfil morfológico tiene su propio mapa y se compara por efectos estandarizados después de clasificar.
+
+En la campaña, meanDistance y maxDistance son media y máximo **de muestra** de distancias entre pares de individuos. phenotypeDistance es la media de la raíz del promedio de cuadrados de las diferencias de los cinco modificadores fenotípicos. No incluye tamaño genético ni convierte esa medida en una probabilidad de cruzamiento. Las columnas d01, d02 y d12 provienen del calculador regional del motor entre perfiles medios de regiones ocupadas. Un campo vacío indica comparación no disponible. El centroide puede ocultar dos subgrupos. Distancia positiva, diferencia de expresión y multiplicidad de especies son preguntas distintas.

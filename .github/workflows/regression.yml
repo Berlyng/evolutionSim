@@ -29,12 +29,15 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet restore EvolutionSim.slnx
       - run: dotnet build EvolutionSim.slnx -c Release --no-restore
+      - run: dotnet build tests/Observe -c Release
       - name: Pruebas rápidas
-        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter "Category!=Long&Category!=Regression" --logger "trx;LogFileName=fast.trx" --results-directory results
+        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter "Category!=Long&Category!=Regression&Category!=Characterization&Category!=Integration&Category!=Experiment" --logger "trx;LogFileName=fast.trx" --results-directory results
+      - name: Caracterización e integración
+        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter "Category=Characterization|Category=Integration" --logger "trx;LogFileName=characterization.trx" --results-directory results
       - name: Referencias cortas
         run: dotnet test EvolutionSim.Tests -c Release --no-build --filter Category=Regression --logger "trx;LogFileName=regression.trx" --results-directory results
       - if: inputs.extended
-        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter Category=Long --logger "trx;LogFileName=long.trx" --results-directory results
+        run: dotnet test EvolutionSim.Tests -c Release --no-build --filter "Category=Long|Category=Experiment" --logger "trx;LogFileName=long.trx" --results-directory results
       - if: inputs.extended || inputs.ten_thousand
         run: dotnet build tests/Audit -c Release
       - if: inputs.extended

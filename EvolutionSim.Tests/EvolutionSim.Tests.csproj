@@ -7,6 +7,10 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../tests/Observe/Comparison.cs" Link="Fixtures/Comparison.cs" />
+    <Compile Include="../tests/Observe/TraceFiles.cs" Link="Fixtures/TraceFiles.cs" />
+    <Compile Include="../tests/Observe/Campaign.cs" Link="Fixtures/Campaign.cs" />
+    <None Update="Fixtures/Schemas/*.csv" TargetPath="Schemas/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Xunit" />
     <Using Include="EvolutionSim.Simulation" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
