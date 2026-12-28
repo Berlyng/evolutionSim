@@ -15,6 +15,7 @@ public sealed class SimulationEngine
     private readonly SimulationSystems _systems;
     private readonly ISimulationOutput _output;
     private readonly SpeciesHistoryTracker _speciesHistoryTracker;
+    private readonly DemographicTelemetry _demography = new();
     private readonly StepTelemetry _telemetry;
     private readonly ReproductionTelemetry _reproductionTelemetry;
 
@@ -448,7 +449,7 @@ public sealed class SimulationEngine
                 );
             }
 
-            var deathsByRegion = StepTelemetry.CountDeaths(state);
+            var deathsByRegion = DemographicTelemetry.CountDeaths(state);
 
             // ========================================================
             // 12. REMOVER MUERTOS
@@ -475,7 +476,7 @@ public sealed class SimulationEngine
                 state.Population.Count;
 
             var (boomBustDiagnostics, boomBustDiagnosticsResult) =
-                _telemetry.CaptureDemography(state, cycle, births, deaths, plantResourceStatistics, birthsByRegion, deathsByRegion);
+                _demography.CaptureDemography(state, cycle, births, deaths, plantResourceStatistics, birthsByRegion, deathsByRegion);
 
             // ========================================================
             // 14. ESPECIES
@@ -524,8 +525,17 @@ public sealed class SimulationEngine
                 );
             }
 
-            (stepResult, var morphologyDivergence, var metabolicEfficiencyEffectStatistics, var metabolicSelectionDiagnostics, var thermalRegulationDiagnostics, var bodySizeDiagnostics, var locomotionDiagnostics, var feedingSpecializationDiagnostics, var morphologyStatistics) =
-                _telemetry.Build(state, cycle, births, deaths, feedingResult, migrations, localMovements, carcassSystem, speciesDetectionSystem,
+            (stepResult,
+                var morphologyDivergence,
+                var metabolicEfficiencyEffectStatistics,
+                var metabolicSelectionDiagnostics,
+                var thermalRegulationDiagnostics,
+                var bodySizeDiagnostics,
+                var locomotionDiagnostics,
+                var feedingSpecializationDiagnostics,
+                var morphologyStatistics) =
+                _telemetry.Build(state, cycle, births, deaths, feedingResult, migrations, localMovements,
+                    carcassSystem, speciesDetectionSystem,
                     speciesDetectionInterval, migrationSystem, patchMovementSystem, birthsByRegion, deathsByRegion, boomBustDiagnosticsResult);
 
             // ========================================================
