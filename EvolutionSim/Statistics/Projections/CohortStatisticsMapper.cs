@@ -31,4 +31,47 @@ internal static class CohortStatisticsMapper
                 cohort.P90Modifier
         );
     }
+
+    internal static SimulationThermalRegulationCohortStepResult
+        MapThermalRegulationCohort(
+            ThermalRegulationCohortDiagnostics cohort)
+    {
+        return new SimulationThermalRegulationCohortStepResult(
+            Name:
+                cohort.Name,
+
+            Count:
+                cohort.Count,
+
+            Beneficial:
+                cohort.Beneficial,
+
+            Detrimental:
+                cohort.Detrimental,
+
+            Neutral:
+                cohort.Neutral,
+
+            AverageModifier:
+                cohort.AverageModifier,
+
+            AverageStressMultiplier:
+                cohort.AverageStressMultiplier,
+
+            AverageThermalFitness:
+                cohort.AverageThermalFitness,
+
+            AverageThermalStress:
+                cohort.AverageThermalStress,
+
+            P10Modifier:
+                cohort.P10Modifier,
+
+            P50Modifier:
+                cohort.P50Modifier,
+
+            P90Modifier:
+                cohort.P90Modifier
+        );
+    }
 }
