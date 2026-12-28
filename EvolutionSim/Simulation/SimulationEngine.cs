@@ -1806,13 +1806,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapBodySizeCohort(
+                            CohortStatisticsMapper.MapBodySizeCohort(
                                 bodySizeDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapBodySizeCohort(
+                            CohortStatisticsMapper.MapBodySizeCohort(
                                 bodySizeDiagnostics
                                     .Parents
                             ),
@@ -1830,12 +1830,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapBodySizeCohort(
+                                                CohortStatisticsMapper.MapBodySizeCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapBodySizeCohort(
+                                                CohortStatisticsMapper.MapBodySizeCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -4324,57 +4324,6 @@ public sealed class SimulationEngine
     }
 
 
-    private static SimulationBodySizeCohortStepResult
-        MapBodySizeCohort(
-            BodySizeCohortDiagnostics cohort)
-    {
-        return new SimulationBodySizeCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AverageEnergyCapacityMultiplier:
-                cohort.AverageEnergyCapacityMultiplier,
-
-            AverageGeneticSize:
-                cohort.AverageGeneticSize,
-
-            AverageBaseMaxEnergy:
-                cohort.AverageBaseMaxEnergy,
-
-            AverageMaxEnergy:
-                cohort.AverageMaxEnergy,
-
-            AverageCurrentEnergy:
-                cohort.AverageCurrentEnergy,
-
-            AverageEnergyFillFraction:
-                cohort.AverageEnergyFillFraction,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
 
 
 

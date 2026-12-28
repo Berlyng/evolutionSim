@@ -74,4 +74,56 @@ internal static class CohortStatisticsMapper
                 cohort.P90Modifier
         );
     }
+
+    internal static SimulationBodySizeCohortStepResult
+        MapBodySizeCohort(
+            BodySizeCohortDiagnostics cohort)
+    {
+        return new SimulationBodySizeCohortStepResult(
+            Name:
+                cohort.Name,
+
+            Count:
+                cohort.Count,
+
+            Beneficial:
+                cohort.Beneficial,
+
+            Detrimental:
+                cohort.Detrimental,
+
+            Neutral:
+                cohort.Neutral,
+
+            AverageModifier:
+                cohort.AverageModifier,
+
+            AverageEnergyCapacityMultiplier:
+                cohort.AverageEnergyCapacityMultiplier,
+
+            AverageGeneticSize:
+                cohort.AverageGeneticSize,
+
+            AverageBaseMaxEnergy:
+                cohort.AverageBaseMaxEnergy,
+
+            AverageMaxEnergy:
+                cohort.AverageMaxEnergy,
+
+            AverageCurrentEnergy:
+                cohort.AverageCurrentEnergy,
+
+            AverageEnergyFillFraction:
+                cohort.AverageEnergyFillFraction,
+
+            P10Modifier:
+                cohort.P10Modifier,
+
+            P50Modifier:
+                cohort.P50Modifier,
+
+            P90Modifier:
+                cohort.P90Modifier
+        );
+    }
 }
