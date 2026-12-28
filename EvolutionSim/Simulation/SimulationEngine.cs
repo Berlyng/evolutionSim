@@ -1,8 +1,9 @@
-﻿using EvolutionSim.Ecology;
+using EvolutionSim.Ecology;
 using EvolutionSim.Evolution;
 using EvolutionSim.Models;
 using EvolutionSim.Output;
 using EvolutionSim.Statistics;
+using EvolutionSim.Statistics.Projections;
 using EvolutionSim.World;
 
 namespace EvolutionSim.Simulation;
@@ -1690,12 +1691,12 @@ public sealed class SimulationEngine
                             metabolicSelectionDiagnostics
                                 .EffectiveParents,
                         Overall:
-                            MapCohort(
+                            CohortStatisticsMapper.MapCohort(
                                 metabolicSelectionDiagnostics
                                     .Overall
                             ),
                         Parents:
-                            MapCohort(
+                            CohortStatisticsMapper.MapCohort(
                                 metabolicSelectionDiagnostics
                                     .Parents
                             ),
@@ -1710,11 +1711,11 @@ public sealed class SimulationEngine
                                             RegionName:
                                                 region.RegionName,
                                             Living:
-                                                MapCohort(
+                                                CohortStatisticsMapper.MapCohort(
                                                     region.Living
                                                 ),
                                             Parents:
-                                                MapCohort(
+                                                CohortStatisticsMapper.MapCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -4518,34 +4519,4 @@ public sealed class SimulationEngine
                     .ToList()
         );
     }
-
-
-    private static SimulationMetabolicCohortStepResult MapCohort(
-        MetabolicCohortDiagnostics cohort)
-    {
-        return new SimulationMetabolicCohortStepResult(
-            Name:
-                cohort.Name,
-            Count:
-                cohort.Count,
-            Beneficial:
-                cohort.Beneficial,
-            Detrimental:
-                cohort.Detrimental,
-            Neutral:
-                cohort.Neutral,
-            AverageModifier:
-                cohort.AverageModifier,
-            AverageCostMultiplier:
-                cohort.AverageCostMultiplier,
-            P10Modifier:
-                cohort.P10Modifier,
-            P50Modifier:
-                cohort.P50Modifier,
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
-
-
 }
