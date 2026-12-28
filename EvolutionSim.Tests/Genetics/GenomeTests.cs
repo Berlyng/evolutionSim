@@ -48,4 +48,3 @@ public class GenomeTests
         Assert.Empty(original.StructuralLoci);
     }
 }
-

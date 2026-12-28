@@ -81,4 +81,3 @@ public sealed class Reference
         return new { Format = 1, seed, config, points, End = s.Population.Count == 0 ? "extinction" : "limit", s.CurrentCycle };
     }
 }
-
