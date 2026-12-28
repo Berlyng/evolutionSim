@@ -7,8 +7,14 @@ namespace Observe;
 // Para contrastar dos versiones, cada una escribe su propia traza en orden de ciclo.
 public static class TraceFiles
 {
+    // Sin rebrote puede haber consumo/crecimiento infinito. Conservarlo literalmente.
+    private static readonly JsonSerializerOptions TraceOptions = new()
+    {
+        NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals
+    };
+
     private static string Digest(object? value) =>
-        Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value)));
+        Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value, TraceOptions)));
 
     public static void Record(string path, SimulationConfig config, int? detailCycle)
     {
@@ -29,7 +35,7 @@ public static class TraceFiles
                     Census = observer.Census(),
                     History = observer.HistoryState()
                 }));
-                file.WriteLine(JsonSerializer.Serialize(new { Result = observer.Last, Text = observer.Text.Lines }));
+                file.WriteLine(JsonSerializer.Serialize(new { Result = observer.Last, Text = observer.Text.Lines }, TraceOptions));
                 return;
             }
             if (detailCycle == null)
