@@ -1926,13 +1926,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapFeedingSpecializationCohort(
+                            CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                 feedingSpecializationDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapFeedingSpecializationCohort(
+                            CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                 feedingSpecializationDiagnostics
                                     .Parents
                             ),
@@ -1950,12 +1950,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapFeedingSpecializationCohort(
+                                                CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapFeedingSpecializationCohort(
+                                                CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -4221,57 +4221,6 @@ public sealed class SimulationEngine
     }
 
 
-    private static SimulationFeedingSpecializationCohortStepResult
-        MapFeedingSpecializationCohort(
-            FeedingSpecializationCohortDiagnostics cohort)
-    {
-        return new SimulationFeedingSpecializationCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AveragePlantEnergyMultiplier:
-                cohort.AveragePlantEnergyMultiplier,
-
-            AveragePlantDigestionEfficiency:
-                cohort.AveragePlantDigestionEfficiency,
-
-            AverageEffectivePlantEnergyAssimilation:
-                cohort.AverageEffectivePlantEnergyAssimilation,
-
-            AverageFeedingCapacity:
-                cohort.AverageFeedingCapacity,
-
-            AverageCurrentEnergy:
-                cohort.AverageCurrentEnergy,
-
-            AverageEnergyFillFraction:
-                cohort.AverageEnergyFillFraction,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
 
 
 
