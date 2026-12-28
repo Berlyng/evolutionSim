@@ -6,18 +6,22 @@ using Observe;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 static bool Fast(string mode) => mode switch
 {
-    "fast" => true, "normal" => false, _ => throw new ArgumentException("normal | fast")
+    "fast" => true,
+    "normal" => false,
+    _ => throw new ArgumentException("normal | fast")
 };
 
 if (args is ["profile", var kind, var count])
     Profile.Run(Fast(kind), int.Parse(count));
 else if (args is ["diff", var left, var right])
-    Console.WriteLine(JsonSerializer.Serialize(TraceFiles.Compare(left,right)));
+    Console.WriteLine(JsonSerializer.Serialize(TraceFiles.Compare(left, right)));
 else if (args is ["trace", var path, var source, var cycles, var route, var detail])
-    TraceFiles.Record(path,SimulationConfig.Default with
+    TraceFiles.Record(path, SimulationConfig.Default with
     {
-        RandomSeed = int.Parse(source), Cycles = int.Parse(cycles), FastExperimentMode = Fast(route)
-    },detail == "all" ? null : int.Parse(detail));
+        RandomSeed = int.Parse(source),
+        Cycles = int.Parse(cycles),
+        FastExperimentMode = Fast(route)
+    }, detail == "all" ? null : int.Parse(detail));
 else if (args is [var root, var seed, var limit, var compare, var interval, var mode, var second])
-    Campaign.Run(root,int.Parse(seed),int.Parse(second),int.Parse(limit),int.Parse(compare),int.Parse(interval),Fast(mode));
+    Campaign.Run(root, int.Parse(seed), int.Parse(second), int.Parse(limit), int.Parse(compare), int.Parse(interval), Fast(mode));
 else throw new ArgumentException("output seed cycles compareUntil interval normal|fast secondSeed | profile mode cycles | trace path seed cycles mode all|cycle | diff expected observed");

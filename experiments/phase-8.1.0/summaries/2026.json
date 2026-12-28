@@ -1,0 +1,195 @@
+{
+  "seed": 2026,
+  "CurrentCycle": 5000,
+  "Population": 6965,
+  "peak": 2,
+  "candidateCensuses": 3,
+  "births": 754695,
+  "deaths": 748730,
+  "migrations": 250243,
+  "GlobalExtinction": false,
+  "LocalLosses": [
+    {
+      "Cycle": 306,
+      "Region": 2
+    },
+    {
+      "Cycle": 433,
+      "Region": 2
+    },
+    {
+      "Cycle": 551,
+      "Region": 2
+    },
+    {
+      "Cycle": 556,
+      "Region": 0
+    },
+    {
+      "Cycle": 774,
+      "Region": 2
+    },
+    {
+      "Cycle": 898,
+      "Region": 2
+    },
+    {
+      "Cycle": 997,
+      "Region": 2
+    },
+    {
+      "Cycle": 1118,
+      "Region": 2
+    },
+    {
+      "Cycle": 1192,
+      "Region": 0
+    },
+    {
+      "Cycle": 1232,
+      "Region": 2
+    },
+    {
+      "Cycle": 1343,
+      "Region": 2
+    },
+    {
+      "Cycle": 1459,
+      "Region": 2
+    },
+    {
+      "Cycle": 1591,
+      "Region": 2
+    },
+    {
+      "Cycle": 1706,
+      "Region": 2
+    },
+    {
+      "Cycle": 1830,
+      "Region": 2
+    },
+    {
+      "Cycle": 1949,
+      "Region": 2
+    },
+    {
+      "Cycle": 2069,
+      "Region": 2
+    },
+    {
+      "Cycle": 2192,
+      "Region": 2
+    },
+    {
+      "Cycle": 2319,
+      "Region": 2
+    },
+    {
+      "Cycle": 2414,
+      "Region": 2
+    },
+    {
+      "Cycle": 2539,
+      "Region": 2
+    },
+    {
+      "Cycle": 2664,
+      "Region": 2
+    },
+    {
+      "Cycle": 2783,
+      "Region": 2
+    },
+    {
+      "Cycle": 2903,
+      "Region": 2
+    },
+    {
+      "Cycle": 3026,
+      "Region": 2
+    },
+    {
+      "Cycle": 3137,
+      "Region": 2
+    },
+    {
+      "Cycle": 3268,
+      "Region": 2
+    },
+    {
+      "Cycle": 3270,
+      "Region": 2
+    },
+    {
+      "Cycle": 3550,
+      "Region": 2
+    },
+    {
+      "Cycle": 3677,
+      "Region": 2
+    },
+    {
+      "Cycle": 3777,
+      "Region": 2
+    },
+    {
+      "Cycle": 3886,
+      "Region": 2
+    },
+    {
+      "Cycle": 4004,
+      "Region": 2
+    },
+    {
+      "Cycle": 4123,
+      "Region": 2
+    },
+    {
+      "Cycle": 4239,
+      "Region": 2
+    },
+    {
+      "Cycle": 4353,
+      "Region": 2
+    },
+    {
+      "Cycle": 4490,
+      "Region": 2
+    },
+    {
+      "Cycle": 4607,
+      "Region": 2
+    },
+    {
+      "Cycle": 4673,
+      "Region": 2
+    },
+    {
+      "Cycle": 4786,
+      "Region": 2
+    }
+  ],
+  "Lineages": [
+    {
+      "SpeciesId": 1,
+      "ParentSpeciesId": null,
+      "FirstObservedCycle": 0,
+      "ConfirmedCycle": 0,
+      "EndCycle": null,
+      "PeakPopulation": 13230,
+      "LatestPopulation": 3897,
+      "IsActive": true
+    },
+    {
+      "SpeciesId": 2,
+      "ParentSpeciesId": 1,
+      "FirstObservedCycle": 4200,
+      "ConfirmedCycle": 4275,
+      "EndCycle": null,
+      "PeakPopulation": 5330,
+      "LatestPopulation": 3068,
+      "IsActive": true
+    }
+  ]
+}

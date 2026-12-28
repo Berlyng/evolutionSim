@@ -24,8 +24,8 @@ public record Difference(int Cycle, string Area, string Metric, string Expected,
                 foreach (var key in a.EnumerateObject().Concat(b.EnumerateObject()).Select(p => p.Name).Distinct())
                 {
                     if (!a.TryGetProperty(key, out var x) || !b.TryGetProperty(key, out var y))
-                        return new(cycle, area, path + "." + key, a.TryGetProperty(key,out _) ? "present" : "missing",
-                            b.TryGetProperty(key,out _) ? "present" : "missing", null, region, id);
+                        return new(cycle, area, path + "." + key, a.TryGetProperty(key, out _) ? "present" : "missing",
+                            b.TryGetProperty(key, out _) ? "present" : "missing", null, region, id);
                     if (Visit(x, y, path + "." + key) is { } d) return d;
                 }
             }
@@ -53,7 +53,7 @@ public sealed class TextProbe : ISimulationOutput
 
 public sealed class Observer
 {
-    private readonly Dictionary<Guid,int> ids = [];
+    private readonly Dictionary<Guid, int> ids = [];
     private readonly MemoryStream buffer = new();
     private readonly BinaryWriter writer;
     private readonly SimulationSystems systems;
@@ -95,10 +95,20 @@ public sealed class Observer
 
     private object Row(Organism o) => new
     {
-        Id = Key(o.Id), ParentA = Key(o.ParentAId), ParentB = Key(o.ParentBId),
-        o.Generation, o.RegionId, o.PatchId, o.Energy, o.Age, o.LastReproductionAge,
+        Id = Key(o.Id),
+        ParentA = Key(o.ParentAId),
+        ParentB = Key(o.ParentBId),
+        o.Generation,
+        o.RegionId,
+        o.PatchId,
+        o.Energy,
+        o.Age,
+        o.LastReproductionAge,
         Traits = o.Genome.Traits.OrderBy(t => t.Key.Value, StringComparer.Ordinal)
-            .ToDictionary(t => t.Key.Value, t => t.Value), o.Genome.StructuralLoci, o.Phenotype, o.Morphology
+            .ToDictionary(t => t.Key.Value, t => t.Value),
+        o.Genome.StructuralLoci,
+        o.Phenotype,
+        o.Morphology
     };
 
     // Orden binario fijo v1 para los once rasgos actuales. Se reutiliza un único búfer.
@@ -135,26 +145,34 @@ public sealed class Observer
         if (expected == observed) return null;
         var p = State.Population;
         var q = other.State.Population;
-        for (int i = 0; i < Math.Min(p.Count,q.Count); i++)
+        for (int i = 0; i < Math.Min(p.Count, q.Count); i++)
         {
             var a = p[i];
             var d = Difference.Find(State.CurrentCycle, "Population", Row(a), other.Row(q[i]), a.RegionId, Key(a.Id));
-            if (d != null) return d with { Area = d.Metric.StartsWith("$.Traits", StringComparison.Ordinal)
-                || d.Metric.StartsWith("$.Structural", StringComparison.Ordinal) ? "Genetics" : d.Area };
+            if (d != null) return d with
+            {
+                Area = d.Metric.StartsWith("$.Traits", StringComparison.Ordinal)
+                || d.Metric.StartsWith("$.Structural", StringComparison.Ordinal) ? "Genetics" : d.Area
+            };
         }
         return Difference.Find(State.CurrentCycle, "Population.Count", p.Count, q.Count)
-            ?? new Difference(State.CurrentCycle,"Population","BinaryHash",expected,observed,null);
+            ?? new Difference(State.CurrentCycle, "Population", "BinaryHash", expected, observed, null);
     }
 
     public object EnvironmentState() => new
     {
         State.World.Cycle,
-        Anomalies = Read<Dictionary<int,double>>(systems.ClimateSystem,"_weatherAnomalies").OrderBy(x => x.Key),
+        Anomalies = Read<Dictionary<int, double>>(systems.ClimateSystem, "_weatherAnomalies").OrderBy(x => x.Key),
         Regions = State.World.Regions.OrderBy(r => r.Id).Select(r => new
         {
-            r.Id, r.Temperature, Patches = r.Patches.OrderBy(p => p.Id).Select(p => new
+            r.Id,
+            r.Temperature,
+            Patches = r.Patches.OrderBy(p => p.Id).Select(p => new
             {
-                p.Id, p.Plants.Biomass, p.Plants.RootBiomass, p.Plants.SeedBank,
+                p.Id,
+                p.Plants.Biomass,
+                p.Plants.RootBiomass,
+                p.Plants.SeedBank,
                 Carcass = systems.CarcassSystem.GetPatchBiomass(p.Id)
             })
         })
@@ -167,25 +185,52 @@ public sealed class Observer
         foreach (object item in Read<IEnumerable>(systems.SpeciesDetectionSystem, field))
         {
             object? Get(string name) => item.GetType().GetProperty(name)?.GetValue(item);
-            yield return new { Id = Get("SpeciesId"), Parent = Get("ParentSpeciesId"),
-                First = Get("FirstObservedCycle") ?? Get("FirstDetectedCycle"), Streak = Get("ConsecutiveDetections"),
-                Center = Values((Genome)Get("Centroid")!) };
+            yield return new
+            {
+                Id = Get("SpeciesId"),
+                Parent = Get("ParentSpeciesId"),
+                First = Get("FirstObservedCycle") ?? Get("FirstDetectedCycle"),
+                Streak = Get("ConsecutiveDetections"),
+                Center = Values((Genome)Get("Centroid")!)
+            };
         }
     }
 
     public object Census() => new
     {
-        NextId = Read<int>(systems.SpeciesDetectionSystem,"_nextSpeciesId"),
-        Pending = Groups("_pendingCandidates"), Confirmed = Groups("_confirmedSpecies"),
-        Display = State.DetectedSpecies.Select(s => new { s.SpeciesId,s.ParentSpeciesId,s.FirstDetectedCycle,
-            s.Population,s.AverageDistanceToCentroid, Center = Values(s.Centroid), Regions = s.RegionPopulations.OrderBy(x => x.Key) })
+        NextId = Read<int>(systems.SpeciesDetectionSystem, "_nextSpeciesId"),
+        Pending = Groups("_pendingCandidates"),
+        Confirmed = Groups("_confirmedSpecies"),
+        Display = State.DetectedSpecies.Select(s => new
+        {
+            s.SpeciesId,
+            s.ParentSpeciesId,
+            s.FirstDetectedCycle,
+            s.Population,
+            s.AverageDistanceToCentroid,
+            Center = Values(s.Centroid),
+            Regions = s.RegionPopulations.OrderBy(x => x.Key)
+        })
     };
 
     public object Common() => Last is not { } r ? new { State.CurrentCycle } : new
     {
-        r.Cycle,r.Population,r.Births,r.Deaths,r.HuntingKills,r.HuntingAttempts,r.ScavengingActions,
-        r.GrazingActions,r.CarcassBiomass,r.HuntingEnergySpent,r.Migrations,r.LocalMovements,
-        r.AverageGeneration,r.SpeciesDetectionRan,r.PendingSpeciesCandidates,r.IsExtinct
+        r.Cycle,
+        r.Population,
+        r.Births,
+        r.Deaths,
+        r.HuntingKills,
+        r.HuntingAttempts,
+        r.ScavengingActions,
+        r.GrazingActions,
+        r.CarcassBiomass,
+        r.HuntingEnergySpent,
+        r.Migrations,
+        r.LocalMovements,
+        r.AverageGeneration,
+        r.SpeciesDetectionRan,
+        r.PendingSpeciesCandidates,
+        r.IsExtinct
     };
 
     public object HistoryState() => new { Records = History.GetHistories(), Events = History.GetEvents() };

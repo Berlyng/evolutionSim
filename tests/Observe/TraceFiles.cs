@@ -22,17 +22,27 @@ public static class TraceFiles
             {
                 file.WriteLine(JsonSerializer.Serialize(new { Cycle = t }));
                 foreach (var row in observer.Rows()) file.WriteLine(JsonSerializer.Serialize(row));
-                file.WriteLine(JsonSerializer.Serialize(new { Environment = observer.EnvironmentState(),
-                    Common = observer.Common(), Census = observer.Census(), History = observer.HistoryState() }));
+                file.WriteLine(JsonSerializer.Serialize(new
+                {
+                    Environment = observer.EnvironmentState(),
+                    Common = observer.Common(),
+                    Census = observer.Census(),
+                    History = observer.HistoryState()
+                }));
                 file.WriteLine(JsonSerializer.Serialize(new { Result = observer.Last, Text = observer.Text.Lines }));
                 return;
             }
             if (detailCycle == null)
                 file.WriteLine(JsonSerializer.Serialize(new
                 {
-                    Cycle = t, Population = observer.PopulationHash(), Environment = Digest(observer.EnvironmentState()),
-                    Common = Digest(observer.Common()), Census = Digest(observer.Census()), History = Digest(observer.HistoryState()),
-                    Result = Digest(observer.Last), Text = Digest(observer.Text.Lines)
+                    Cycle = t,
+                    Population = observer.PopulationHash(),
+                    Environment = Digest(observer.EnvironmentState()),
+                    Common = Digest(observer.Common()),
+                    Census = Digest(observer.Census()),
+                    History = Digest(observer.HistoryState()),
+                    Result = Digest(observer.Last),
+                    Text = Digest(observer.Text.Lines)
                 }));
             if (!observer.Engine.CanStep)
             {
@@ -58,23 +68,23 @@ public static class TraceFiles
                 return null;
             }
             if (x == null || y == null)
-                return new(cycle+1,"Trace","EOF",x == null ? "end" : "row",y == null ? "end" : "row",null);
+                return new(cycle + 1, "Trace", "EOF", x == null ? "end" : "row", y == null ? "end" : "row", null);
             var row = JsonSerializer.Deserialize<JsonElement>(x);
-            if (row.TryGetProperty("Cycle",out var t)) cycle = t.GetInt32();
+            if (row.TryGetProperty("Cycle", out var t)) cycle = t.GetInt32();
             if (x == y) continue;
             var other = JsonSerializer.Deserialize<JsonElement>(y);
-            int? id = row.TryGetProperty("Id",out var i) ? i.GetInt32() : null;
-            int? region = row.TryGetProperty("RegionId",out var r) ? r.GetInt32() : null;
-            if (row.TryGetProperty("Id",out _) != other.TryGetProperty("Id",out _))
-                return new(cycle,"Population","Row", id.HasValue ? "individual" : "end",
-                    id.HasValue ? "end" : "individual",null,region,id);
-            var d = Difference.Find(cycle,id.HasValue ? "Population" : "Trace",row,other,region,id);
+            int? id = row.TryGetProperty("Id", out var i) ? i.GetInt32() : null;
+            int? region = row.TryGetProperty("RegionId", out var r) ? r.GetInt32() : null;
+            if (row.TryGetProperty("Id", out _) != other.TryGetProperty("Id", out _))
+                return new(cycle, "Population", "Row", id.HasValue ? "individual" : "end",
+                    id.HasValue ? "end" : "individual", null, region, id);
+            var d = Difference.Find(cycle, id.HasValue ? "Population" : "Trace", row, other, region, id);
             if (d == null) continue;
             var parts = d.Metric.Split('.');
             string area = parts.Length > 1 ? parts[1].Split('[')[0] : d.Area;
             if (area is "Traits" or "StructuralLoci") area = "Genetics";
-            if (d.Metric.StartsWith("$.Environment.Regions[",StringComparison.Ordinal))
-                region = int.Parse(d.Metric.Split('[',']')[1]);
+            if (d.Metric.StartsWith("$.Environment.Regions[", StringComparison.Ordinal))
+                region = int.Parse(d.Metric.Split('[', ']')[1]);
             return d with { Area = area, Region = region };
         }
     }

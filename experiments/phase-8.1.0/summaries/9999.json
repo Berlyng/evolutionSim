@@ -1,0 +1,87 @@
+{
+  "seed": 9999,
+  "CurrentCycle": 5000,
+  "Population": 9862,
+  "peak": 3,
+  "candidateCensuses": 20,
+  "births": 1003934,
+  "deaths": 995072,
+  "migrations": 184290,
+  "GlobalExtinction": false,
+  "LocalLosses": [
+    {
+      "Cycle": 301,
+      "Region": 2
+    },
+    {
+      "Cycle": 429,
+      "Region": 2
+    },
+    {
+      "Cycle": 550,
+      "Region": 2
+    }
+  ],
+  "Lineages": [
+    {
+      "SpeciesId": 1,
+      "ParentSpeciesId": null,
+      "FirstObservedCycle": 0,
+      "ConfirmedCycle": 0,
+      "EndCycle": 1250,
+      "PeakPopulation": 12766,
+      "LatestPopulation": 5961,
+      "IsActive": false
+    },
+    {
+      "SpeciesId": 2,
+      "ParentSpeciesId": 1,
+      "FirstObservedCycle": 1100,
+      "ConfirmedCycle": 1175,
+      "EndCycle": 1900,
+      "PeakPopulation": 10778,
+      "LatestPopulation": 3715,
+      "IsActive": false
+    },
+    {
+      "SpeciesId": 3,
+      "ParentSpeciesId": 2,
+      "FirstObservedCycle": 1325,
+      "ConfirmedCycle": 1400,
+      "EndCycle": 1725,
+      "PeakPopulation": 11369,
+      "LatestPopulation": 2527,
+      "IsActive": false
+    },
+    {
+      "SpeciesId": 4,
+      "ParentSpeciesId": 2,
+      "FirstObservedCycle": 1750,
+      "ConfirmedCycle": 1825,
+      "EndCycle": null,
+      "PeakPopulation": 12122,
+      "LatestPopulation": 4608,
+      "IsActive": true
+    },
+    {
+      "SpeciesId": 5,
+      "ParentSpeciesId": 4,
+      "FirstObservedCycle": 1975,
+      "ConfirmedCycle": 2050,
+      "EndCycle": null,
+      "PeakPopulation": 6533,
+      "LatestPopulation": 2889,
+      "IsActive": true
+    },
+    {
+      "SpeciesId": 6,
+      "ParentSpeciesId": 5,
+      "FirstObservedCycle": 2550,
+      "ConfirmedCycle": 2625,
+      "EndCycle": null,
+      "PeakPopulation": 2605,
+      "LatestPopulation": 2365,
+      "IsActive": true
+    }
+  ]
+}

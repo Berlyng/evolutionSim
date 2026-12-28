@@ -1,0 +1,151 @@
+{
+  "seed": 42,
+  "CurrentCycle": 5000,
+  "Population": 7142,
+  "peak": 2,
+  "candidateCensuses": 3,
+  "births": 804730,
+  "deaths": 798588,
+  "migrations": 200405,
+  "GlobalExtinction": false,
+  "LocalLosses": [
+    {
+      "Cycle": 309,
+      "Region": 2
+    },
+    {
+      "Cycle": 428,
+      "Region": 2
+    },
+    {
+      "Cycle": 553,
+      "Region": 2
+    },
+    {
+      "Cycle": 762,
+      "Region": 2
+    },
+    {
+      "Cycle": 812,
+      "Region": 0
+    },
+    {
+      "Cycle": 814,
+      "Region": 1
+    },
+    {
+      "Cycle": 844,
+      "Region": 0
+    },
+    {
+      "Cycle": 879,
+      "Region": 2
+    },
+    {
+      "Cycle": 1018,
+      "Region": 2
+    },
+    {
+      "Cycle": 1255,
+      "Region": 2
+    },
+    {
+      "Cycle": 1496,
+      "Region": 2
+    },
+    {
+      "Cycle": 1610,
+      "Region": 2
+    },
+    {
+      "Cycle": 1849,
+      "Region": 2
+    },
+    {
+      "Cycle": 1968,
+      "Region": 2
+    },
+    {
+      "Cycle": 2090,
+      "Region": 2
+    },
+    {
+      "Cycle": 2209,
+      "Region": 2
+    },
+    {
+      "Cycle": 2322,
+      "Region": 2
+    },
+    {
+      "Cycle": 2570,
+      "Region": 2
+    },
+    {
+      "Cycle": 2660,
+      "Region": 2
+    },
+    {
+      "Cycle": 2783,
+      "Region": 2
+    },
+    {
+      "Cycle": 2952,
+      "Region": 2
+    },
+    {
+      "Cycle": 3292,
+      "Region": 2
+    },
+    {
+      "Cycle": 3584,
+      "Region": 2
+    },
+    {
+      "Cycle": 3654,
+      "Region": 2
+    },
+    {
+      "Cycle": 4354,
+      "Region": 2
+    },
+    {
+      "Cycle": 4467,
+      "Region": 2
+    },
+    {
+      "Cycle": 4559,
+      "Region": 2
+    },
+    {
+      "Cycle": 4659,
+      "Region": 2
+    },
+    {
+      "Cycle": 4738,
+      "Region": 2
+    }
+  ],
+  "Lineages": [
+    {
+      "SpeciesId": 1,
+      "ParentSpeciesId": null,
+      "FirstObservedCycle": 0,
+      "ConfirmedCycle": 0,
+      "EndCycle": null,
+      "PeakPopulation": 13808,
+      "LatestPopulation": 4126,
+      "IsActive": true
+    },
+    {
+      "SpeciesId": 2,
+      "ParentSpeciesId": 1,
+      "FirstObservedCycle": 2800,
+      "ConfirmedCycle": 2875,
+      "EndCycle": null,
+      "PeakPopulation": 7433,
+      "LatestPopulation": 3016,
+      "IsActive": true
+    }
+  ]
+}

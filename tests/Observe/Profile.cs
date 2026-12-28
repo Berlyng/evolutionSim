@@ -14,7 +14,7 @@ public static class Profile
         GC.Collect();
         var process = Process.GetCurrentProcess();
         var bytes = GC.GetTotalAllocatedBytes(true);
-        var gc = Enumerable.Range(0,3).Select(GC.CollectionCount).ToArray();
+        var gc = Enumerable.Range(0, 3).Select(GC.CollectionCount).ToArray();
         var timer = Stopwatch.StartNew();
         var engine = SimulationFactory.Create(config);
         while (engine.CanStep) engine.Step();
@@ -23,10 +23,15 @@ public static class Profile
         process.Refresh();
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            config, engine.State.CurrentCycle, Population = engine.State.Population.Count,
-            Seconds = timer.Elapsed.TotalSeconds, AllocatedBytes = allocated, HeapBytes = GC.GetTotalMemory(false),
-            process.WorkingSet64, process.PeakWorkingSet64,
-            Collections = gc.Select((start,i) => GC.CollectionCount(i)-start).ToArray()
+            config,
+            engine.State.CurrentCycle,
+            Population = engine.State.Population.Count,
+            Seconds = timer.Elapsed.TotalSeconds,
+            AllocatedBytes = allocated,
+            HeapBytes = GC.GetTotalMemory(false),
+            process.WorkingSet64,
+            process.PeakWorkingSet64,
+            Collections = gc.Select((start, i) => GC.CollectionCount(i) - start).ToArray()
         }));
     }
 }

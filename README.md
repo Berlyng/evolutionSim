@@ -1,6 +1,30 @@
-# EvolutionSim · Project Genesis 8.0
+# EvolutionSim · Project Genesis 8.1.0
 
-Simulación individual en .NET 10 con genoma heredable, clima, recursos, migración y detección de especies. Este corte añade pruebas, referencias y auditoría. [Informe de fase](docs/Audits/PHASE_8_0_AUDIT.md) · [Arquitectura](docs/Architecture/CURRENT_ARCHITECTURE.md) · [Modelo](docs/Science/CURRENT_EVOLUTION_MODEL.md) · [Hoja de ruta](docs/Genesis/ROADMAP.md)
+Simulación individual en .NET 10 con genoma heredable, clima, recursos, migración y detección de especies. Este corte añade pruebas, referencias y auditoría. [Informe 8.0](docs/Audits/PHASE_8_0_AUDIT.md) · [Arquitectura](docs/Architecture/CURRENT_ARCHITECTURE.md) · [Modelo](docs/Science/CURRENT_EVOLUTION_MODEL.md) · [Hoja de ruta](docs/Genesis/ROADMAP.md)
+
+## Caracterización 8.1.0
+
+[Informe](docs/Audits/PHASE_8_1_0_REPORT.md) · [Orden real de Step](docs/Architecture/SIMULATION_STEP_FLOW.md) · [Especiación](docs/Science/SPECIATION_ANALYSIS.md) · [Resultados por semilla](docs/Science/BIODIVERSITY_ANALYSIS.md) · [Plan de extracción](docs/Architecture/REFACTORING_PLAN_8_1.md)
+
+Desde la raíz en PowerShell, los siguientes comandos ejecutan las pruebas nuevas, comparan los modos, reproducen la diferencia de rachas de #7 y contrastan dos semillas distintas.
+
+```powershell
+dotnet test EvolutionSim.Tests -c Release --filter "Category=Characterization|Category=Integration|Category=Experiment"
+dotnet build tests/Observe -c Release
+$app = 'tests/Observe/bin/Release/net10.0/Observe.dll'
+dotnet $app ./scratch-modes 42 100 100 25 fast 42
+dotnet $app ./scratch-streak 42 2 2 1 fast 42
+dotnet $app ./scratch-diff 42 10 10 1 normal 123
+Get-Content ./scratch-diff/equivalence/42.json
+./experiments/phase-8.1.0/Verify.ps1
+foreach ($seed in 42,123,2026,9999,123456,98765) {
+    $until = if ($seed -eq 98765) {1600} else {1000}
+    dotnet $app ./replay-810 $seed 5000 $until 25 fast $seed
+}
+Import-Csv ./replay-810/biodiversity/98765.csv | Where-Object cycle -eq 1600
+```
+
+El último bucle puede tardar varios minutos. Cada directorio de salida se reutiliza por semilla. Consultar [trazas entre versiones](docs/Testing/TRAJECTORY_COMPARISON.md), [metodología](experiments/phase-8.1.0/README.md) y [perfil](docs/Performance/PRE_REFACTORING_PROFILE.md). La fase 8.1.1 queda pendiente de autorización.
 
 ## Compilar y ejecutar
 
@@ -40,7 +64,7 @@ Se conservan los TXT y CSV históricos. [Perfil de fase 7](ESTADO_FENOTIPICO_FAS
 ## Comprobación y comparación
 
 ```powershell
-dotnet test EvolutionSim.Tests -c Release --filter "Category!=Long&Category!=Regression"
+dotnet test EvolutionSim.Tests -c Release --filter "Category!=Long&Category!=Regression&Category!=Experiment&Category!=Integration&Category!=Characterization"
 dotnet test EvolutionSim.Tests -c Release --filter Category=Regression
 dotnet test EvolutionSim.Tests -c Release --filter Category=Long
 dotnet run -c Release --project tests/Audit -- bench
