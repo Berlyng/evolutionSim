@@ -1,8 +1,9 @@
-﻿using EvolutionSim.Ecology;
+using EvolutionSim.Ecology;
 using EvolutionSim.Evolution;
 using EvolutionSim.Models;
 using EvolutionSim.Output;
 using EvolutionSim.Statistics;
+using EvolutionSim.Statistics.Projections;
 using EvolutionSim.World;
 
 namespace EvolutionSim.Simulation;
@@ -1052,7 +1053,7 @@ public sealed class SimulationEngine
 
             SimulationBoomBustDiagnosticsStepResult
                 boomBustDiagnosticsResult =
-                    MapBoomBustDiagnostics(
+                    PopulationStatisticsMapper.MapBoomBustDiagnostics(
                         boomBustDiagnostics
                     );
 
@@ -1690,12 +1691,12 @@ public sealed class SimulationEngine
                             metabolicSelectionDiagnostics
                                 .EffectiveParents,
                         Overall:
-                            MapCohort(
+                            CohortStatisticsMapper.MapCohort(
                                 metabolicSelectionDiagnostics
                                     .Overall
                             ),
                         Parents:
-                            MapCohort(
+                            CohortStatisticsMapper.MapCohort(
                                 metabolicSelectionDiagnostics
                                     .Parents
                             ),
@@ -1710,11 +1711,11 @@ public sealed class SimulationEngine
                                             RegionName:
                                                 region.RegionName,
                                             Living:
-                                                MapCohort(
+                                                CohortStatisticsMapper.MapCohort(
                                                     region.Living
                                                 ),
                                             Parents:
-                                                MapCohort(
+                                                CohortStatisticsMapper.MapCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -1745,13 +1746,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapThermalRegulationCohort(
+                            CohortStatisticsMapper.MapThermalRegulationCohort(
                                 thermalRegulationDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapThermalRegulationCohort(
+                            CohortStatisticsMapper.MapThermalRegulationCohort(
                                 thermalRegulationDiagnostics
                                     .Parents
                             ),
@@ -1769,12 +1770,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapThermalRegulationCohort(
+                                                CohortStatisticsMapper.MapThermalRegulationCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapThermalRegulationCohort(
+                                                CohortStatisticsMapper.MapThermalRegulationCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -1805,13 +1806,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapBodySizeCohort(
+                            CohortStatisticsMapper.MapBodySizeCohort(
                                 bodySizeDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapBodySizeCohort(
+                            CohortStatisticsMapper.MapBodySizeCohort(
                                 bodySizeDiagnostics
                                     .Parents
                             ),
@@ -1829,12 +1830,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapBodySizeCohort(
+                                                CohortStatisticsMapper.MapBodySizeCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapBodySizeCohort(
+                                                CohortStatisticsMapper.MapBodySizeCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -1865,13 +1866,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapLocomotionCohort(
+                            CohortStatisticsMapper.MapLocomotionCohort(
                                 locomotionDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapLocomotionCohort(
+                            CohortStatisticsMapper.MapLocomotionCohort(
                                 locomotionDiagnostics
                                     .Parents
                             ),
@@ -1889,12 +1890,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapLocomotionCohort(
+                                                CohortStatisticsMapper.MapLocomotionCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapLocomotionCohort(
+                                                CohortStatisticsMapper.MapLocomotionCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -1925,13 +1926,13 @@ public sealed class SimulationEngine
                                 .EffectiveParents,
 
                         Overall:
-                            MapFeedingSpecializationCohort(
+                            CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                 feedingSpecializationDiagnostics
                                     .Overall
                             ),
 
                         Parents:
-                            MapFeedingSpecializationCohort(
+                            CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                 feedingSpecializationDiagnostics
                                     .Parents
                             ),
@@ -1949,12 +1950,12 @@ public sealed class SimulationEngine
                                                 region.RegionName,
 
                                             Living:
-                                                MapFeedingSpecializationCohort(
+                                                CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                                     region.Living
                                                 ),
 
                                             Parents:
-                                                MapFeedingSpecializationCohort(
+                                                CohortStatisticsMapper.MapFeedingSpecializationCohort(
                                                     region.Parents
                                                 )
                                         )
@@ -4218,334 +4219,4 @@ public sealed class SimulationEngine
                 channel.MaximumModifier
         );
     }
-
-
-    private static SimulationFeedingSpecializationCohortStepResult
-        MapFeedingSpecializationCohort(
-            FeedingSpecializationCohortDiagnostics cohort)
-    {
-        return new SimulationFeedingSpecializationCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AveragePlantEnergyMultiplier:
-                cohort.AveragePlantEnergyMultiplier,
-
-            AveragePlantDigestionEfficiency:
-                cohort.AveragePlantDigestionEfficiency,
-
-            AverageEffectivePlantEnergyAssimilation:
-                cohort.AverageEffectivePlantEnergyAssimilation,
-
-            AverageFeedingCapacity:
-                cohort.AverageFeedingCapacity,
-
-            AverageCurrentEnergy:
-                cohort.AverageCurrentEnergy,
-
-            AverageEnergyFillFraction:
-                cohort.AverageEnergyFillFraction,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
-
-
-    private static SimulationLocomotionCohortStepResult
-        MapLocomotionCohort(
-            LocomotionCohortDiagnostics cohort)
-    {
-        return new SimulationLocomotionCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AverageActivityCostMultiplier:
-                cohort.AverageActivityCostMultiplier,
-
-            AverageBaseActivityCost:
-                cohort.AverageBaseActivityCost,
-
-            AverageActivityCost:
-                cohort.AverageActivityCost,
-
-            AverageBasalMetabolicCost:
-                cohort.AverageBasalMetabolicCost,
-
-            AverageEnergyCost:
-                cohort.AverageEnergyCost,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
-
-
-    private static SimulationBodySizeCohortStepResult
-        MapBodySizeCohort(
-            BodySizeCohortDiagnostics cohort)
-    {
-        return new SimulationBodySizeCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AverageEnergyCapacityMultiplier:
-                cohort.AverageEnergyCapacityMultiplier,
-
-            AverageGeneticSize:
-                cohort.AverageGeneticSize,
-
-            AverageBaseMaxEnergy:
-                cohort.AverageBaseMaxEnergy,
-
-            AverageMaxEnergy:
-                cohort.AverageMaxEnergy,
-
-            AverageCurrentEnergy:
-                cohort.AverageCurrentEnergy,
-
-            AverageEnergyFillFraction:
-                cohort.AverageEnergyFillFraction,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
-
-
-    private static SimulationThermalRegulationCohortStepResult
-        MapThermalRegulationCohort(
-            ThermalRegulationCohortDiagnostics cohort)
-    {
-        return new SimulationThermalRegulationCohortStepResult(
-            Name:
-                cohort.Name,
-
-            Count:
-                cohort.Count,
-
-            Beneficial:
-                cohort.Beneficial,
-
-            Detrimental:
-                cohort.Detrimental,
-
-            Neutral:
-                cohort.Neutral,
-
-            AverageModifier:
-                cohort.AverageModifier,
-
-            AverageStressMultiplier:
-                cohort.AverageStressMultiplier,
-
-            AverageThermalFitness:
-                cohort.AverageThermalFitness,
-
-            AverageThermalStress:
-                cohort.AverageThermalStress,
-
-            P10Modifier:
-                cohort.P10Modifier,
-
-            P50Modifier:
-                cohort.P50Modifier,
-
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
-
-
-    private static SimulationBoomBustDiagnosticsStepResult
-        MapBoomBustDiagnostics(
-            PopulationBoomBustDiagnostics diagnostics)
-    {
-        return new SimulationBoomBustDiagnosticsStepResult(
-            Cycle:
-                diagnostics.Cycle,
-
-            Population:
-                diagnostics.Population,
-
-            Births:
-                diagnostics.Births,
-
-            Deaths:
-                diagnostics.Deaths,
-
-            NoBirthStreak:
-                diagnostics.NoBirthStreak,
-
-            TotalPlantBiomass:
-                diagnostics.TotalPlantBiomass,
-
-            TotalPlantCapacity:
-                diagnostics.TotalPlantCapacity,
-
-            TotalPlantCapacityFraction:
-                diagnostics.TotalPlantCapacityFraction,
-
-            TotalPlantBiomassPerCapita:
-                diagnostics.TotalPlantBiomassPerCapita,
-
-            ConsumptionToRegrowthRatio:
-                diagnostics.ConsumptionToRegrowthRatio,
-
-            RegionsWithSevereScarcity:
-                diagnostics.RegionsWithSevereScarcity,
-
-            RegionsWithOvershootSignal:
-                diagnostics.RegionsWithOvershootSignal,
-
-            Regions:
-                diagnostics.Regions
-                    .Select(
-                        region =>
-                            new SimulationBoomBustRegionStepResult(
-                                RegionId:
-                                    region.RegionId,
-
-                                RegionName:
-                                    region.RegionName,
-
-                                Population:
-                                    region.Population,
-
-                                Births:
-                                    region.Births,
-
-                                Deaths:
-                                    region.Deaths,
-
-                                PlantCapacityFraction:
-                                    region.PlantCapacityFraction,
-
-                                PlantBiomassPerCapita:
-                                    region.PlantBiomassPerCapita,
-
-                                ConsumptionToRegrowthRatio:
-                                    region.ConsumptionToRegrowthRatio,
-
-                                NoBirthStreak:
-                                    region.NoBirthStreak,
-
-                                IsSeverelyResourceScarce:
-                                    region.IsSeverelyResourceScarce,
-
-                                HasOvershootSignal:
-                                    region.HasOvershootSignal,
-
-                                ScarcityEpisodeCount:
-                                    region.ScarcityEpisodeCount,
-
-                                IsScarcityRecoveryActive:
-                                    region.IsScarcityRecoveryActive,
-
-                                CurrentScarcityRecoveryDuration:
-                                    region.CurrentScarcityRecoveryDuration,
-
-                                LastScarcityRecoveryDuration:
-                                    region.LastScarcityRecoveryDuration,
-
-                                LongestScarcityRecoveryDuration:
-                                    region.LongestScarcityRecoveryDuration
-                            )
-                    )
-                    .ToList()
-        );
-    }
-
-
-    private static SimulationMetabolicCohortStepResult MapCohort(
-        MetabolicCohortDiagnostics cohort)
-    {
-        return new SimulationMetabolicCohortStepResult(
-            Name:
-                cohort.Name,
-            Count:
-                cohort.Count,
-            Beneficial:
-                cohort.Beneficial,
-            Detrimental:
-                cohort.Detrimental,
-            Neutral:
-                cohort.Neutral,
-            AverageModifier:
-                cohort.AverageModifier,
-            AverageCostMultiplier:
-                cohort.AverageCostMultiplier,
-            P10Modifier:
-                cohort.P10Modifier,
-            P50Modifier:
-                cohort.P50Modifier,
-            P90Modifier:
-                cohort.P90Modifier
-        );
-    }
-
-
 }

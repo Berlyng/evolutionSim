@@ -50,3 +50,7 @@ flowchart TD
 | 19 · salida de Step | El bucle de una sola iteración termina y los cinco ámbitos se restauran en orden inverso. | — | El llamador recibe el resultado y puede ver otros acoplamientos. |
 
 No hay etapa autónoma de selección natural. Supervivencia diferencial y éxito reproductivo aparecen en las operaciones anteriores.
+
+## Proyecciones de 8.1.1
+
+La numeración anterior describe el original. En el punto 13, PopulationStatisticsMapper recibe el diagnóstico después de actualizar las rachas y antes del censo. En el punto 16, CohortStatisticsMapper convierte los resultados de cada calculador al construir las cohortes globales y regionales. Ambos permanecen dentro de los ámbitos de Step. El salto rápido intermedio sigue evitando estas llamadas. [Contrato de los mapas](STATISTICS_PROJECTIONS.md).

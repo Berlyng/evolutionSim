@@ -1,6 +1,6 @@
-# EvolutionSim · Project Genesis 8.1.0
+# EvolutionSim · Project Genesis 8.1.1
 
-Simulación individual en .NET 10 con genoma heredable, clima, recursos, migración y detección de especies. Este corte añade pruebas, referencias y auditoría. [Informe 8.0](docs/Audits/PHASE_8_0_AUDIT.md) · [Arquitectura](docs/Architecture/CURRENT_ARCHITECTURE.md) · [Modelo](docs/Science/CURRENT_EVOLUTION_MODEL.md) · [Hoja de ruta](docs/Genesis/ROADMAP.md)
+Simulación individual en .NET 10 con genoma heredable, clima, recursos, migración y detección de especies. La [fase 8.1.1](docs/Audits/PHASE_8_1_1_REPORT.md) separa seis proyecciones puras. Véanse [arquitectura](docs/Architecture/STATISTICS_PROJECTIONS.md) y [equivalencia](docs/Testing/PROJECTION_EQUIVALENCE.md). [Informe 8.0](docs/Audits/PHASE_8_0_AUDIT.md) · [Arquitectura](docs/Architecture/CURRENT_ARCHITECTURE.md) · [Modelo](docs/Science/CURRENT_EVOLUTION_MODEL.md) · [Hoja de ruta](docs/Genesis/ROADMAP.md)
 
 ## Caracterización 8.1.0
 
@@ -24,7 +24,7 @@ foreach ($seed in 42,123,2026,9999,123456,98765) {
 Import-Csv ./replay-810/biodiversity/98765.csv | Where-Object cycle -eq 1600
 ```
 
-El último bucle puede tardar varios minutos. Cada directorio de salida se reutiliza por semilla. Consultar [trazas entre versiones](docs/Testing/TRAJECTORY_COMPARISON.md), [metodología](experiments/phase-8.1.0/README.md) y [perfil](docs/Performance/PRE_REFACTORING_PROFILE.md). La fase 8.1.1 queda pendiente de autorización.
+El último bucle puede tardar varios minutos. Cada directorio de salida se reutiliza por semilla. Consultar [trazas entre versiones](docs/Testing/TRAJECTORY_COMPARISON.md), [metodología](experiments/phase-8.1.0/README.md) y [perfil](docs/Performance/PRE_REFACTORING_PROFILE.md).
 
 ## Compilar y ejecutar
 
