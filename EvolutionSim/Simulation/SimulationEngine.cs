@@ -968,25 +968,7 @@ public sealed class SimulationEngine
             // 12. REMOVER MUERTOS
             // ========================================================
 
-            state.ReplacePopulation(
-                state.Population
-                    .Where(
-                        organism =>
-                            organism.IsAlive
-                    )
-                    .ToList());
-
-
-            // ========================================================
-            // 13. MUERTES DEL CICLO
-            // ========================================================
-
-            int deaths =
-                populationAtStart
-                +
-                births
-                -
-                state.Population.Count;
+            int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
 
 
             // ========================================================
@@ -2927,6 +2909,19 @@ public sealed class SimulationEngine
         }
     }
 
+    private static int ReplaceWithSurvivors(
+        SimulationState state,
+        int populationAtStart,
+        int births)
+    {
+        state.ReplacePopulation(
+            state.Population
+                .Where(organism => organism.IsAlive)
+                .ToList());
+
+        return populationAtStart + births - state.Population.Count;
+    }
+
     private SimulationStepResult RunFastExperimentTail(
         int cycle,
         int populationAtStart,
@@ -2973,25 +2968,7 @@ public sealed class SimulationEngine
         // 12. REMOVER MUERTOS
         // ============================================================
 
-        state.ReplacePopulation(
-            state.Population
-                .Where(
-                    organism =>
-                        organism.IsAlive
-                )
-                .ToList());
-
-
-        // ============================================================
-        // 13. MUERTES DEL CICLO
-        // ============================================================
-
-        int deaths =
-            populationAtStart
-            +
-            births
-            -
-            state.Population.Count;
+        int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
 
 
         // ============================================================
