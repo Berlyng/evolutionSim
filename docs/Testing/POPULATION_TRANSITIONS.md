@@ -1,0 +1,7 @@
+# Transiciones de población
+
+PopulationTransitionTests se ejecutó primero sobre 7c87e4f con las pruebas añadidas en b213ed7. En ambos modos la semilla 42 llega a C7 con dos nacimientos y cero muertes en ese paso. La huella canónica del ensayo fija el orden, el parentesco y los rasgos sin depender del valor literal de los GUID.
+
+La prueba de coste parental elevado (10000, solo en la configuración de prueba) permite observar nacimientos múltiples y bajas de progenitores en la misma transición. Conserva la referencia anterior para comparar su prefijo original, el sufijo de hijos, la unicidad de identidades y las bajas en orden de lista. Verifica edad reproductiva, estado de los padres, región y parche comunes, edad cero, energía inicial, genoma y fenotipo. Las crías se anexan después del gasto, movimiento y emparejamiento. Llegan vivas al filtro sin participar en esas operaciones.
+
+El predicado es IsAlive. Where conserva orden y ToList lo evalúa inmediatamente una vez. ReplacePopulation cambia la referencia de lista y conserva los objetos supervivientes. El balance es población inicial más nacimientos menos tamaño publicado. Los totales regionales se observan en normal antes de sustituir. El motor no añade una clasificación causal de mortalidad. El caso de un fundador comprueba el primer paso sin altas ni bajas. MixedModeTests cubre pérdida regional con supervivencia global, extinción con y sin censo y finalización anticipada.

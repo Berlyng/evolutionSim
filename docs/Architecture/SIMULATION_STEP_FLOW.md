@@ -54,3 +54,7 @@ No hay etapa autónoma de selección natural. Supervivencia diferencial y éxito
 ## Proyecciones de 8.1.1
 
 La numeración anterior describe el original. En el punto 13, PopulationStatisticsMapper recibe el diagnóstico después de actualizar las rachas y antes del censo. En el punto 16, CohortStatisticsMapper convierte los resultados de cada calculador al construir las cohortes globales y regionales. Ambos permanecen dentro de los ámbitos de Step. El salto rápido intermedio sigue evitando estas llamadas. [Contrato de los mapas](STATISTICS_PROJECTIONS.md).
+
+## Fase 8.1.4
+
+El prefijo usa RegisterDeaths tras el gasto. Tras la bifurcación se comparten Reproduce, AddNewbornsAndRegisterDeaths, ReplaceWithSurvivors y RefreshSpecies. [Diagramas y cierres](BIOLOGICAL_EXECUTION_PATHS.md).

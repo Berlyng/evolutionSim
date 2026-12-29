@@ -20,3 +20,7 @@ La autorización para 8.1.1 se limita a proyecciones puras. Se ejecutó 8.1.1a p
 ## Corte de 8.1.3
 
 Se centralizaron las mutaciones de listas del motor y se migró la lectura del panel. Se mantienen los setters públicos y AdvanceTo por compatibilidad. Véanse [propiedad](STATE_OWNERSHIP.md) y [límites](STATE_ENCAPSULATION.md). Para 8.1.4 se recomienda comparar primero las ventanas de observación y hacer una sola sustitución por commit con prueba de orden e identidad. Requiere autorización independiente.
+
+## Fase 8.1.4
+
+La unificación incremental cubre reproducción, incorporación, registro, supervivencia y censo. Se mantienen dos orquestaciones. La modularización requiere autorización independiente. [Evidencia](../Testing/BIOLOGICAL_EQUIVALENCE.md).

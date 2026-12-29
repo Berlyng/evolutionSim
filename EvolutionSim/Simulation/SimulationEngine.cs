@@ -368,23 +368,7 @@ public sealed class SimulationEngine
             // 6. MUERTES NATURALES
             // ========================================================
 
-            foreach (
-                Organism organism
-                in state.Population
-            )
-            {
-                if (
-                    organism.IsAlive
-                )
-                {
-                    continue;
-                }
-
-
-                carcassSystem.RegisterDeath(
-                    organism
-                );
-            }
+            RegisterDeaths(state, carcassSystem);
 
 
             //
@@ -770,18 +754,13 @@ public sealed class SimulationEngine
             // 9. REPRODUCCIÓN
             // ========================================================
 
-            List<Organism> newborns =
-                reproductionSystem.Reproduce(
-                    state.Population,
-                    state.World,
-                    reproductionThreshold,
-                    reproductionCostPerParent,
-                    childInitialEnergy
-                );
-
-
-            int births =
-                newborns.Count;
+            var (newborns, births) = Reproduce(
+                reproductionSystem,
+                state.Population,
+                state.World,
+                reproductionThreshold,
+                reproductionCostPerParent,
+                childInitialEnergy);
 
 
             // ========================================================
@@ -918,32 +897,7 @@ public sealed class SimulationEngine
             // 10. DESCENDENCIA
             // ========================================================
 
-            state.AddNewborns(
-                newborns
-            );
-
-
-            // ========================================================
-            // 11. MUERTES RESTANTES
-            // ========================================================
-
-            foreach (
-                Organism organism
-                in state.Population
-            )
-            {
-                if (
-                    organism.IsAlive
-                )
-                {
-                    continue;
-                }
-
-
-                carcassSystem.RegisterDeath(
-                    organism
-                );
-            }
+            AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
 
 
             // ========================================================
@@ -993,25 +947,7 @@ public sealed class SimulationEngine
             // 12. REMOVER MUERTOS
             // ========================================================
 
-            state.ReplacePopulation(
-                state.Population
-                    .Where(
-                        organism =>
-                            organism.IsAlive
-                    )
-                    .ToList());
-
-
-            // ========================================================
-            // 13. MUERTES DEL CICLO
-            // ========================================================
-
-            int deaths =
-                populationAtStart
-                +
-                births
-                -
-                state.Population.Count;
+            int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
 
 
             // ========================================================
@@ -1070,11 +1006,7 @@ public sealed class SimulationEngine
                 0
             )
             {
-                state.ReplaceDetectedSpecies(
-                    speciesDetectionSystem.Detect(
-                        state.Population,
-                        cycle
-                    ));
+                RefreshSpecies(state, speciesDetectionSystem, cycle);
 
                 _speciesHistoryTracker.RecordDetection(
                     cycle:
@@ -2932,6 +2864,73 @@ public sealed class SimulationEngine
         return stepResult;
     }
 
+    private static (List<Organism> Newborns, int Births) Reproduce(
+        SexualReproductionSystem reproductionSystem,
+        List<Organism> population,
+        Worldd world,
+        double reproductionThreshold,
+        double reproductionCostPerParent,
+        double childInitialEnergy)
+    {
+        var newborns = reproductionSystem.Reproduce(
+            population,
+            world,
+            reproductionThreshold,
+            reproductionCostPerParent,
+            childInitialEnergy);
+
+        return (newborns, newborns.Count);
+    }
+
+    // Parent observations, when enabled, must finish before the append.
+    private static void AddNewbornsAndRegisterDeaths(
+        SimulationState state,
+        List<Organism> newborns,
+        CarcassSystem carcassSystem)
+    {
+        state.AddNewborns(newborns);
+
+        // Revisit deaths after movement and reproduction, before filtering.
+        RegisterDeaths(state, carcassSystem);
+    }
+
+    private static int ReplaceWithSurvivors(
+        SimulationState state,
+        int populationAtStart,
+        int births)
+    {
+        state.ReplacePopulation(
+            state.Population
+                .Where(organism => organism.IsAlive)
+                .ToList());
+
+        return populationAtStart + births - state.Population.Count;
+    }
+
+    // Both scans are intentional. CarcassSystem deduplicates by organism ID
+    // within a cycle, including kills already registered during feeding.
+    private static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
+    {
+        foreach (Organism organism in state.Population)
+        {
+            if (organism.IsAlive)
+            {
+                continue;
+            }
+
+            carcassSystem.RegisterDeath(organism);
+        }
+    }
+
+    private static void RefreshSpecies(
+        SimulationState state,
+        SpeciesDetectionSystem speciesDetectionSystem,
+        int cycle)
+    {
+        state.ReplaceDetectedSpecies(
+            speciesDetectionSystem.Detect(state.Population, cycle));
+    }
+
     private SimulationStepResult RunFastExperimentTail(
         int cycle,
         int populationAtStart,
@@ -2953,80 +2952,27 @@ public sealed class SimulationEngine
         // 9. REPRODUCCIÓN — MISMA LLAMADA DEL MOTOR NORMAL
         // ============================================================
 
-        List<Organism> newborns =
-            reproductionSystem.Reproduce(
-                state.Population,
-                state.World,
-                config.ReproductionThreshold,
-                config.ReproductionCostPerParent,
-                config.ChildInitialEnergy
-            );
-
-
-        int births =
-            newborns.Count;
+        var (newborns, births) = Reproduce(
+            reproductionSystem,
+            state.Population,
+            state.World,
+            config.ReproductionThreshold,
+            config.ReproductionCostPerParent,
+            config.ChildInitialEnergy);
 
 
         // ============================================================
         // 10. DESCENDENCIA
         // ============================================================
 
-        state.AddNewborns(
-            newborns
-        );
-
-
-        // ============================================================
-        // 11. MUERTES RESTANTES
-        // ============================================================
-        //
-        // Deliberadamente preserva el comportamiento del motor normal,
-        // incluyendo este segundo recorrido de registro antes de
-        // eliminar los muertos.
-        //
-
-        foreach (
-            Organism organism
-            in state.Population
-        )
-        {
-            if (
-                organism.IsAlive
-            )
-            {
-                continue;
-            }
-
-
-            carcassSystem.RegisterDeath(
-                organism
-            );
-        }
+        AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
 
 
         // ============================================================
         // 12. REMOVER MUERTOS
         // ============================================================
 
-        state.ReplacePopulation(
-            state.Population
-                .Where(
-                    organism =>
-                        organism.IsAlive
-                )
-                .ToList());
-
-
-        // ============================================================
-        // 13. MUERTES DEL CICLO
-        // ============================================================
-
-        int deaths =
-            populationAtStart
-            +
-            births
-            -
-            state.Population.Count;
+        int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
 
 
         // ============================================================
@@ -3041,11 +2987,7 @@ public sealed class SimulationEngine
             0
         )
         {
-            state.ReplaceDetectedSpecies(
-                speciesDetectionSystem.Detect(
-                    state.Population,
-                    cycle
-                ));
+            RefreshSpecies(state, speciesDetectionSystem, cycle);
 
             _speciesHistoryTracker.RecordDetection(
                 cycle:
