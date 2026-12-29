@@ -20,4 +20,9 @@ internal static class StepStages
         plants.CaptureAfterGrowth(world);
         carcasses.AdvanceCycle(world);
     }
+
+    internal static FeedingResult Feed(SimulationState state, FeedingSystem feeding, double energyPerFoodUnit)
+    {
+        return feeding.Feed(state.Population, state.World, energyPerFoodUnit);
+    }
 }

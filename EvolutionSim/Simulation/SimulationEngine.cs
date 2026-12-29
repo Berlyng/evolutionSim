@@ -262,27 +262,7 @@ public sealed class SimulationEngine
 
             StepStages.AdvanceEnvironment(state.World, cycle, climateSystem, plantResourceCycleTracker, carcassSystem);
 
-
-            // ========================================================
-            // 4. ALIMENTACIÓN
-            // ========================================================
-            //
-            // EXPERIMENTO CONTROLADO:
-            //
-            // Los organismos que siguen vivos al inicio del ciclo
-            // tienen una oportunidad de alimentarse con los recursos
-            // disponibles después de la regeneración vegetal.
-            //
-            // No se modifica cuánto comen, cuánto obtienen de energía
-            // ni ninguna probabilidad. Solo cambia el orden temporal.
-            //
-
-            FeedingResult feedingResult =
-                feedingSystem.Feed(
-                    state.Population,
-                    state.World,
-                    energyPerFoodUnit
-                );
+            FeedingResult feedingResult = StepStages.Feed(state, feedingSystem, energyPerFoodUnit);
 
 
             // ========================================================
