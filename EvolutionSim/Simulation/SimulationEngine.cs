@@ -350,62 +350,8 @@ public sealed class SimulationEngine
                 StepStages.ObserveParents(state, cycle, newborns, reproductiveCandidateIdsByRegion,
                     successfulMatingStatisticsCalculator, immigrantReproductiveSuccessCalculator);
 
-
-            // ========================================================
-            // 10. DESCENDENCIA
-            // ========================================================
-
-            AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
-
-
-            // ========================================================
-            // DIAGNÓSTICO: MUERTES POR REGIÓN
-            // ========================================================
-            //
-            // Agrupamos los organismos muertos por la región donde
-            // se encontraban al final del ciclo, justo antes de
-            // eliminarlos de la población.
-            //
-            // No se ejecuta ninguna lógica adicional sobre ellos.
-            //
-
-            Dictionary<int, int> deathsByRegion =
-                state.World.Regions
-                    .ToDictionary(
-                        region =>
-                            region.Id,
-
-                        region =>
-                            0
-                    );
-
-
-            foreach (
-                Organism deadOrganism
-                in state.Population.Where(
-                    organism =>
-                        !organism.IsAlive
-                )
-            )
-            {
-                if (
-                    deathsByRegion.ContainsKey(
-                        deadOrganism.RegionId
-                    )
-                )
-                {
-                    deathsByRegion[
-                        deadOrganism.RegionId
-                    ]++;
-                }
-            }
-
-
-            // ========================================================
-            // 12. REMOVER MUERTOS
-            // ========================================================
-
-            int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
+            var (deaths, deathsByRegion) = StepStages.ClosePopulationWithRegions(
+                state, newborns, carcassSystem, populationAtStart, births);
 
 
             // ========================================================
@@ -2322,31 +2268,6 @@ public sealed class SimulationEngine
         return stepResult;
     }
 
-    // Parent observations, when enabled, must finish before the append.
-    private static void AddNewbornsAndRegisterDeaths(
-        SimulationState state,
-        List<Organism> newborns,
-        CarcassSystem carcassSystem)
-    {
-        state.AddNewborns(newborns);
-
-        // Revisit deaths after movement and reproduction, before filtering.
-        StepStages.RegisterDeaths(state, carcassSystem);
-    }
-
-    private static int ReplaceWithSurvivors(
-        SimulationState state,
-        int populationAtStart,
-        int births)
-    {
-        state.ReplacePopulation(
-            state.Population
-                .Where(organism => organism.IsAlive)
-                .ToList());
-
-        return populationAtStart + births - state.Population.Count;
-    }
-
     // Both scans are intentional. CarcassSystem deduplicates by organism ID
     // within a cycle, including kills already registered during feeding.
     private static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
@@ -2400,19 +2321,7 @@ public sealed class SimulationEngine
             config.ReproductionCostPerParent,
             config.ChildInitialEnergy);
 
-
-        // ============================================================
-        // 10. DESCENDENCIA
-        // ============================================================
-
-        AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
-
-
-        // ============================================================
-        // 12. REMOVER MUERTOS
-        // ============================================================
-
-        int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
+        int deaths = StepStages.ClosePopulation(state, newborns, carcassSystem, populationAtStart, births);
 
 
         // ============================================================

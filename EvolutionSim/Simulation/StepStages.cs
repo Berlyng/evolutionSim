@@ -45,7 +45,7 @@ internal static class StepStages
 
     // Both scans are intentional. CarcassSystem deduplicates by organism ID
     // within a cycle, including kills already registered during feeding.
-    internal static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
+    private static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
     {
         foreach (Organism organism in state.Population)
         {
@@ -484,5 +484,54 @@ internal static class StepStages
                     );
 
         return (successfulMatingStatistics, immigrantReproductiveStatistics, birthsByRegion, successfulParentsByRegion);
+    }
+
+    internal static int ClosePopulation(SimulationState state, List<Organism> newborns,
+        CarcassSystem carcassSystem, int populationAtStart, int births)
+    {
+        AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
+        return ReplaceWithSurvivors(state, populationAtStart, births);
+    }
+
+    internal static (int Deaths, Dictionary<int, int> ByRegion) ClosePopulationWithRegions(
+        SimulationState state, List<Organism> newborns, CarcassSystem carcassSystem,
+        int populationAtStart, int births)
+    {
+        AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
+
+        // Las bajas aún conservan su región final antes de filtrar.
+        var deathsByRegion = state.World.Regions.ToDictionary(region => region.Id, region => 0);
+        foreach (Organism dead in state.Population.Where(organism => !organism.IsAlive))
+        {
+            if (deathsByRegion.ContainsKey(dead.RegionId))
+                deathsByRegion[dead.RegionId]++;
+        }
+
+        return (ReplaceWithSurvivors(state, populationAtStart, births), deathsByRegion);
+    }
+
+    // Parent observations, when enabled, must finish before the append.
+    private static void AddNewbornsAndRegisterDeaths(
+        SimulationState state,
+        List<Organism> newborns,
+        CarcassSystem carcassSystem)
+    {
+        state.AddNewborns(newborns);
+
+        // Revisit deaths after movement and reproduction, before filtering.
+        RegisterDeaths(state, carcassSystem);
+    }
+
+    private static int ReplaceWithSurvivors(
+        SimulationState state,
+        int populationAtStart,
+        int births)
+    {
+        state.ReplacePopulation(
+            state.Population
+                .Where(organism => organism.IsAlive)
+                .ToList());
+
+        return populationAtStart + births - state.Population.Count;
     }
 }
