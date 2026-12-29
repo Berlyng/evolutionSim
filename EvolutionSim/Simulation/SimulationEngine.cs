@@ -267,27 +267,7 @@ public sealed class SimulationEngine
             var plantResourceStatistics = StepStages.ApplyEnergyCosts(
                 state, carcassSystem, plantResourceCycleTracker);
 
-
-            // ========================================================
-            // 7. MOVIMIENTO LOCAL ENTRE PATCHES
-            // ========================================================
-
-            int localMovements =
-                patchMovementSystem.Move(
-                    state.Population,
-                    state.World
-                );
-
-
-            // ========================================================
-            // 8. MIGRACIÓN ENTRE REGIONES
-            // ========================================================
-
-            int migrations =
-                migrationSystem.Migrate(
-                    state.Population,
-                    state.World
-                );
+            var (localMovements, migrations) = StepStages.Move(state, patchMovementSystem, migrationSystem);
 
 
             // ========================================================

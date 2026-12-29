@@ -57,4 +57,12 @@ internal static class StepStages
             carcassSystem.RegisterDeath(organism);
         }
     }
+
+    internal static (int LocalMovements, int Migrations) Move(
+        SimulationState state, PatchMovementSystem patches, MigrationSystem migration)
+    {
+        int localMovements = patches.Move(state.Population, state.World);
+        int migrations = migration.Migrate(state.Population, state.World);
+        return (localMovements, migrations);
+    }
 }
