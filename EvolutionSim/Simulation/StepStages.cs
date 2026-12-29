@@ -334,4 +334,155 @@ internal static class StepStages
 
         return (reproductiveEligibilityByRegion, reproductiveCandidatesByPatch, reproductiveCandidateIdsByRegion);
     }
+
+    internal static (List<Organism> Newborns, int Births) Reproduce(
+        SexualReproductionSystem reproductionSystem,
+        List<Organism> population,
+        Worldd world,
+        double reproductionThreshold,
+        double reproductionCostPerParent,
+        double childInitialEnergy)
+    {
+        var newborns = reproductionSystem.Reproduce(
+            population,
+            world,
+            reproductionThreshold,
+            reproductionCostPerParent,
+            childInitialEnergy);
+
+        return (newborns, newborns.Count);
+    }
+
+    // Los padres todavía están en la lista original y las crías aún no se incorporaron.
+    internal static (
+        List<SuccessfulMatingRegionStatistics> Matings,
+        List<ImmigrantReproductiveRegionStatistics> Immigrants,
+        Dictionary<int, int> Births,
+        Dictionary<int, List<Organism>> Parents)
+        ObserveParents(SimulationState state, int cycle, List<Organism> newborns,
+            Dictionary<int, HashSet<Guid>> reproductiveCandidateIdsByRegion,
+            SuccessfulMatingStatisticsCalculator successfulMatingStatisticsCalculator,
+            ImmigrantReproductiveSuccessCalculator immigrantReproductiveSuccessCalculator)
+    {
+        List<SuccessfulMatingRegionStatistics>
+            successfulMatingStatistics =
+                successfulMatingStatisticsCalculator.Calculate(
+                    newborns,
+                    state.Population,
+                    state.World
+                );
+
+
+        // ========================================================
+        // DIAGNÓSTICO: ÉXITO REPRODUCTIVO DE INMIGRANTES
+        // ========================================================
+        //
+        // Clasifica cada nacimiento según el historial real de
+        // migración de sus padres:
+        //
+        // - residente x residente
+        // - residente x inmigrante
+        // - inmigrante x inmigrante
+        //
+        // También mide candidatos y padres inmigrantes, incluyendo
+        // los que llegaron en ESTE mismo ciclo.
+        //
+
+        List<ImmigrantReproductiveRegionStatistics>
+            immigrantReproductiveStatistics =
+                immigrantReproductiveSuccessCalculator.Calculate(
+                    cycle,
+                    newborns,
+                    state.Population,
+                    state.World,
+                    reproductiveCandidateIdsByRegion
+                );
+
+
+        // ========================================================
+        // DIAGNÓSTICO: NACIMIENTOS POR REGIÓN
+        // ========================================================
+        //
+        // Este bloque NO modifica la simulación.
+        // Solamente cuenta en qué región nació cada descendiente
+        // durante el ciclo actual.
+        //
+
+        Dictionary<int, int> birthsByRegion =
+            state.World.Regions
+                .ToDictionary(
+                    region =>
+                        region.Id,
+
+                    region =>
+                        0
+                );
+
+
+        foreach (
+            Organism newborn
+            in newborns
+        )
+        {
+            birthsByRegion[
+                newborn.RegionId
+            ]++;
+        }
+
+
+        // ========================================================
+        // DIAGNÓSTICO: PADRES QUE REALMENTE SE REPRODUJERON
+        // ========================================================
+        //
+        // Cada recién nacido ya conserva ParentAId y ParentBId.
+        // Por eso podemos identificar a los organismos que
+        // efectivamente produjeron descendencia sin tocar
+        // SexualReproductionSystem ni consumir números aleatorios.
+        //
+
+        HashSet<Guid> successfulParentIds =
+            newborns
+                .SelectMany(
+                    newborn =>
+                        new Guid?[]
+                        {
+                            newborn.ParentAId,
+                            newborn.ParentBId
+                        }
+                )
+                .Where(
+                    parentId =>
+                        parentId.HasValue
+                )
+                .Select(
+                    parentId =>
+                        parentId!.Value
+                )
+                .ToHashSet();
+
+
+        Dictionary<int, List<Organism>>
+            successfulParentsByRegion =
+                state.World.Regions
+                    .ToDictionary(
+                        region =>
+                            region.Id,
+
+                        region =>
+                            state.Population
+                                .Where(
+                                    organism =>
+                                        organism.RegionId
+                                        ==
+                                        region.Id
+                                        &&
+                                        successfulParentIds.Contains(
+                                            organism.Id
+                                        )
+                                )
+                                .ToList()
+                    );
+
+        return (successfulMatingStatistics, immigrantReproductiveStatistics, birthsByRegion, successfulParentsByRegion);
+    }
 }
