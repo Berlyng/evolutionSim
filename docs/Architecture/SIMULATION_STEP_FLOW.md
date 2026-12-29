@@ -58,3 +58,7 @@ La numeración anterior describe el original. En el punto 13, PopulationStatisti
 ## Fase 8.1.4
 
 El prefijo usa RegisterDeaths tras el gasto. Tras la bifurcación se comparten Reproduce, AddNewbornsAndRegisterDeaths, ReplaceWithSurvivors y RefreshSpecies. [Diagramas y cierres](BIOLOGICAL_EXECUTION_PATHS.md).
+
+## Recorrido vigente en 8.1.5
+
+El [mapa de etapas](STEP_STAGES.md) describe las llamadas actuales de Step y RunFastExperimentTail. Las referencias anteriores de este documento se conservan como registro histórico.
