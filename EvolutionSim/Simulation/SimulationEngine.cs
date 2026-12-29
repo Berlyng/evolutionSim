@@ -264,67 +264,8 @@ public sealed class SimulationEngine
 
             FeedingResult feedingResult = StepStages.Feed(state, feedingSystem, energyPerFoodUnit);
 
-
-            // ========================================================
-            // 5. ENERGÍA Y ENVEJECIMIENTO
-            // ========================================================
-
-            foreach (
-                Organism organism
-                in state.Population
-            )
-            {
-                if (
-                    !organism.IsAlive
-                )
-                {
-                    continue;
-                }
-
-
-                Region region =
-                    state.World.GetRegion(
-                        organism.RegionId
-                    );
-
-
-                Patch patch =
-                    state.World.GetPatch(
-                        organism.PatchId
-                    );
-
-
-                double localTemperature =
-                    patch.GetLocalTemperature(
-                        region.Temperature
-                    );
-
-
-                organism.ConsumeEnergy(
-                    localTemperature
-                );
-            }
-
-
-            // ========================================================
-            // 6. MUERTES NATURALES
-            // ========================================================
-
-            RegisterDeaths(state, carcassSystem);
-
-
-            //
-            // El balance vegetal se calcula después de la alimentación
-            // y después de determinar los sobrevivientes del ciclo.
-            // La biomasa vegetal no cambia durante estos dos últimos
-            // pasos; esto mantiene Bio/ind asociado a la población viva.
-            //
-            List<PlantResourceRegionStatistics>
-                plantResourceStatistics =
-                    plantResourceCycleTracker.CalculateAfterFeeding(
-                        state.Population,
-                        state.World
-                    );
+            var plantResourceStatistics = StepStages.ApplyEnergyCosts(
+                state, carcassSystem, plantResourceCycleTracker);
 
 
             // ========================================================
@@ -2833,7 +2774,7 @@ public sealed class SimulationEngine
         state.AddNewborns(newborns);
 
         // Revisit deaths after movement and reproduction, before filtering.
-        RegisterDeaths(state, carcassSystem);
+        StepStages.RegisterDeaths(state, carcassSystem);
     }
 
     private static int ReplaceWithSurvivors(
@@ -2847,21 +2788,6 @@ public sealed class SimulationEngine
                 .ToList());
 
         return populationAtStart + births - state.Population.Count;
-    }
-
-    // Both scans are intentional. CarcassSystem deduplicates by organism ID
-    // within a cycle, including kills already registered during feeding.
-    private static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
-    {
-        foreach (Organism organism in state.Population)
-        {
-            if (organism.IsAlive)
-            {
-                continue;
-            }
-
-            carcassSystem.RegisterDeath(organism);
-        }
     }
 
     private static void RefreshSpecies(
