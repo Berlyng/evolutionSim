@@ -16,3 +16,7 @@ La autorización para 8.1.1 se limita a proyecciones puras. Se ejecutó 8.1.1a p
 | 8.1.7 | Resolver por separado #2, #3, #4, #7, #8 y #9 tras acordar cada contrato. | Algunas decisiones alteran taxonomía, herencia o formatos. Medir efectos con controles pareados. | PR independiente por incidencia y versionado explícito si se autorizan referencias nuevas. |
 
 **Puerta de salida de 8.1.1.** Confirmar la compilación en Windows, los 25 puntos sin reescritura, 98765 a C1600 y equivalencia de trazas entre commits con la misma configuración. Comparar resultados y textos en el mismo modo. Un cambio sólo de telemetría sigue siendo una regresión de presentación si no fue autorizado. No se propone todavía un reloj multiescala.
+
+## Corte de 8.1.3
+
+Se centralizaron las mutaciones de listas del motor y se migró la lectura del panel. Se mantienen los setters públicos y AdvanceTo por compatibilidad. Véanse [propiedad](STATE_OWNERSHIP.md) y [límites](STATE_ENCAPSULATION.md). Para 8.1.4 se recomienda comparar primero las ventanas de observación y hacer una sola sustitución por commit con prueba de orden e identidad. Requiere autorización independiente.
