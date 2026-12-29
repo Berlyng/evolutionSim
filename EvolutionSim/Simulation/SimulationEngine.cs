@@ -918,7 +918,7 @@ public sealed class SimulationEngine
             // 10. DESCENDENCIA
             // ========================================================
 
-            state.Population.AddRange(
+            state.AddNewborns(
                 newborns
             );
 
@@ -993,13 +993,13 @@ public sealed class SimulationEngine
             // 12. REMOVER MUERTOS
             // ========================================================
 
-            state.Population =
+            state.ReplacePopulation(
                 state.Population
                     .Where(
                         organism =>
                             organism.IsAlive
                     )
-                    .ToList();
+                    .ToList());
 
 
             // ========================================================
@@ -1070,11 +1070,11 @@ public sealed class SimulationEngine
                 0
             )
             {
-                state.DetectedSpecies =
+                state.ReplaceDetectedSpecies(
                     speciesDetectionSystem.Detect(
                         state.Population,
                         cycle
-                    );
+                    ));
 
                 _speciesHistoryTracker.RecordDetection(
                     cycle:
@@ -2971,7 +2971,7 @@ public sealed class SimulationEngine
         // 10. DESCENDENCIA
         // ============================================================
 
-        state.Population.AddRange(
+        state.AddNewborns(
             newborns
         );
 
@@ -3008,13 +3008,13 @@ public sealed class SimulationEngine
         // 12. REMOVER MUERTOS
         // ============================================================
 
-        state.Population =
+        state.ReplacePopulation(
             state.Population
                 .Where(
                     organism =>
                         organism.IsAlive
                 )
-                .ToList();
+                .ToList());
 
 
         // ============================================================
@@ -3041,11 +3041,11 @@ public sealed class SimulationEngine
             0
         )
         {
-            state.DetectedSpecies =
+            state.ReplaceDetectedSpecies(
                 speciesDetectionSystem.Detect(
                     state.Population,
                     cycle
-                );
+                ));
 
             _speciesHistoryTracker.RecordDetection(
                 cycle:

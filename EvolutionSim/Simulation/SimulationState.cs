@@ -1,4 +1,4 @@
-﻿using EvolutionSim.Evolution;
+using EvolutionSim.Evolution;
 using EvolutionSim.Models;
 using EvolutionSim.World;
 
@@ -8,17 +8,30 @@ public sealed class SimulationState
 {
     public Worldd World { get; }
 
+    private List<Organism> _population;
+    private List<SpeciesCluster> _detectedSpecies;
+    private SimulationStateView? _view;
+
+    // Preserve the public List<T> contract and callers' original references.
     public List<Organism> Population
     {
-        get;
-        set;
+        get => _population;
+        set => ReplacePopulation(value);
     }
 
     public List<SpeciesCluster> DetectedSpecies
     {
-        get;
-        set;
+        get => _detectedSpecies;
+        set => ReplaceDetectedSpecies(value);
     }
+
+    public SimulationStateView AsReadOnly() => _view ??= new SimulationStateView(this);
+
+    internal void AddNewborns(List<Organism> newborns) => _population.AddRange(newborns);
+
+    internal void ReplacePopulation(List<Organism> population) => _population = population;
+
+    internal void ReplaceDetectedSpecies(List<SpeciesCluster> species) => _detectedSpecies = species;
 
     public int CurrentCycle
     {
@@ -32,8 +45,8 @@ public sealed class SimulationState
         List<SpeciesCluster> detectedSpecies)
     {
         World = world;
-        Population = population;
-        DetectedSpecies = detectedSpecies;
+        _population = population;
+        _detectedSpecies = detectedSpecies;
         CurrentCycle = 0;
     }
 
