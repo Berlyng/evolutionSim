@@ -260,45 +260,7 @@ public sealed class SimulationEngine
             int populationAtStart =
                 state.Population.Count;
 
-
-            // ========================================================
-            // 1. CLIMA
-            // ========================================================
-
-            climateSystem.AdvanceCycle(
-                state.World,
-                cycle
-            );
-
-
-            // ========================================================
-            // 2. PLANTAS
-            // ========================================================
-
-            // Snapshot pasivo antes de la regeneración.
-            // No modifica el estado ni consume Random.
-            plantResourceCycleTracker.CaptureBeforeGrowth(
-                state.World
-            );
-
-
-            state.World.AdvanceCycle();
-
-
-            // Snapshot inmediatamente después de Grow() y antes
-            // de cualquier consumo vegetal del ciclo.
-            plantResourceCycleTracker.CaptureAfterGrowth(
-                state.World
-            );
-
-
-            // ========================================================
-            // 3. CADÁVERES
-            // ========================================================
-
-            carcassSystem.AdvanceCycle(
-                state.World
-            );
+            StepStages.AdvanceEnvironment(state.World, cycle, climateSystem, plantResourceCycleTracker, carcassSystem);
 
 
             // ========================================================
