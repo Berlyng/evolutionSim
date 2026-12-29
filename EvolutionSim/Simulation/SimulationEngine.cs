@@ -918,32 +918,7 @@ public sealed class SimulationEngine
             // 10. DESCENDENCIA
             // ========================================================
 
-            state.AddNewborns(
-                newborns
-            );
-
-
-            // ========================================================
-            // 11. MUERTES RESTANTES
-            // ========================================================
-
-            foreach (
-                Organism organism
-                in state.Population
-            )
-            {
-                if (
-                    organism.IsAlive
-                )
-                {
-                    continue;
-                }
-
-
-                carcassSystem.RegisterDeath(
-                    organism
-                );
-            }
+            AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
 
 
             // ========================================================
@@ -2932,6 +2907,26 @@ public sealed class SimulationEngine
         return stepResult;
     }
 
+    // Parent observations, when enabled, must finish before the append.
+    private static void AddNewbornsAndRegisterDeaths(
+        SimulationState state,
+        List<Organism> newborns,
+        CarcassSystem carcassSystem)
+    {
+        state.AddNewborns(newborns);
+
+        // Revisit deaths after movement and reproduction, before filtering.
+        foreach (Organism organism in state.Population)
+        {
+            if (organism.IsAlive)
+            {
+                continue;
+            }
+
+            carcassSystem.RegisterDeath(organism);
+        }
+    }
+
     private SimulationStepResult RunFastExperimentTail(
         int cycle,
         int populationAtStart,
@@ -2971,37 +2966,7 @@ public sealed class SimulationEngine
         // 10. DESCENDENCIA
         // ============================================================
 
-        state.AddNewborns(
-            newborns
-        );
-
-
-        // ============================================================
-        // 11. MUERTES RESTANTES
-        // ============================================================
-        //
-        // Deliberadamente preserva el comportamiento del motor normal,
-        // incluyendo este segundo recorrido de registro antes de
-        // eliminar los muertos.
-        //
-
-        foreach (
-            Organism organism
-            in state.Population
-        )
-        {
-            if (
-                organism.IsAlive
-            )
-            {
-                continue;
-            }
-
-
-            carcassSystem.RegisterDeath(
-                organism
-            );
-        }
+        AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
 
 
         // ============================================================
