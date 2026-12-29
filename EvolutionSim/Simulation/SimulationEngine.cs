@@ -754,18 +754,13 @@ public sealed class SimulationEngine
             // 9. REPRODUCCIÓN
             // ========================================================
 
-            List<Organism> newborns =
-                reproductionSystem.Reproduce(
-                    state.Population,
-                    state.World,
-                    reproductionThreshold,
-                    reproductionCostPerParent,
-                    childInitialEnergy
-                );
-
-
-            int births =
-                newborns.Count;
+            var (newborns, births) = Reproduce(
+                reproductionSystem,
+                state.Population,
+                state.World,
+                reproductionThreshold,
+                reproductionCostPerParent,
+                childInitialEnergy);
 
 
             // ========================================================
@@ -2869,6 +2864,24 @@ public sealed class SimulationEngine
         return stepResult;
     }
 
+    private static (List<Organism> Newborns, int Births) Reproduce(
+        SexualReproductionSystem reproductionSystem,
+        List<Organism> population,
+        Worldd world,
+        double reproductionThreshold,
+        double reproductionCostPerParent,
+        double childInitialEnergy)
+    {
+        var newborns = reproductionSystem.Reproduce(
+            population,
+            world,
+            reproductionThreshold,
+            reproductionCostPerParent,
+            childInitialEnergy);
+
+        return (newborns, newborns.Count);
+    }
+
     // Parent observations, when enabled, must finish before the append.
     private static void AddNewbornsAndRegisterDeaths(
         SimulationState state,
@@ -2939,18 +2952,13 @@ public sealed class SimulationEngine
         // 9. REPRODUCCIÓN — MISMA LLAMADA DEL MOTOR NORMAL
         // ============================================================
 
-        List<Organism> newborns =
-            reproductionSystem.Reproduce(
-                state.Population,
-                state.World,
-                config.ReproductionThreshold,
-                config.ReproductionCostPerParent,
-                config.ChildInitialEnergy
-            );
-
-
-        int births =
-            newborns.Count;
+        var (newborns, births) = Reproduce(
+            reproductionSystem,
+            state.Population,
+            state.World,
+            config.ReproductionThreshold,
+            config.ReproductionCostPerParent,
+            config.ChildInitialEnergy);
 
 
         // ============================================================
