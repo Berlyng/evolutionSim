@@ -29,7 +29,7 @@ public partial class MainWindow : Window
     private void Refresh()
     {
         if (!controller.IsRunning) timer.Stop();
-        var state = controller.State;
+        var state = controller.State.AsReadOnly();
         var last = controller.LastResult;
         StatusText.Text = controller.IsCompleted ? "Finalizada" : controller.IsRunning ? "En marcha" : "Pausada";
         StartButton.IsEnabled = StepButton.IsEnabled = controller.CanStep && !controller.IsRunning;
