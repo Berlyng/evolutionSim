@@ -1011,11 +1011,7 @@ public sealed class SimulationEngine
                 0
             )
             {
-                state.ReplaceDetectedSpecies(
-                    speciesDetectionSystem.Detect(
-                        state.Population,
-                        cycle
-                    ));
+                RefreshSpecies(state, speciesDetectionSystem, cycle);
 
                 _speciesHistoryTracker.RecordDetection(
                     cycle:
@@ -2913,6 +2909,15 @@ public sealed class SimulationEngine
         }
     }
 
+    private static void RefreshSpecies(
+        SimulationState state,
+        SpeciesDetectionSystem speciesDetectionSystem,
+        int cycle)
+    {
+        state.ReplaceDetectedSpecies(
+            speciesDetectionSystem.Detect(state.Population, cycle));
+    }
+
     private SimulationStepResult RunFastExperimentTail(
         int cycle,
         int populationAtStart,
@@ -2974,11 +2979,7 @@ public sealed class SimulationEngine
             0
         )
         {
-            state.ReplaceDetectedSpecies(
-                speciesDetectionSystem.Detect(
-                    state.Population,
-                    cycle
-                ));
+            RefreshSpecies(state, speciesDetectionSystem, cycle);
 
             _speciesHistoryTracker.RecordDetection(
                 cycle:
