@@ -15,7 +15,7 @@
 | 18 | Exploración, colonización e interacción entre civilizaciones. |
 | 19 | Detectar hitos, exportar datos y cronologías, escribir guiones trazables e integrar ElevenLabs, Higgsfield y FFmpeg. |
 
-La autorización actual llega a 8.1.1 y cubre sólo las proyecciones puras. Cada transición requerirá sus propias hipótesis, criterios y autorización.
+La autorización actual llega a 8.1.2, presentación y consola. Cada transición requerirá sus propias hipótesis, criterios y autorización.
 
 ## Desglose de 8.1
 

@@ -1,6 +1,6 @@
 # Plan de extracción propuesto
 
-La autorización para 8.1.1 se limita a proyecciones puras. Se ejecutó 8.1.1a para cinco cohortes y el mapa demográfico. Se aplazan 8.1.1b y 8.1.1c para conservar las capturas y el seguimiento en el motor. Véase [la clasificación](TELEMETRY_RESPONSIBILITIES.md). Cada fila posterior requiere autorización, rama desde develop, incidencia, pruebas y PR propio. No cambiar una regla biológica en una extracción.
+La autorización para 8.1.1 se limita a proyecciones puras. Se ejecutó 8.1.1a para cinco cohortes y el mapa demográfico. Se aplazan 8.1.1b y 8.1.1c para conservar las capturas y el seguimiento en el motor. Véase [la clasificación](TELEMETRY_RESPONSIBILITIES.md). Se ejecutó [8.1.2](../Audits/PHASE_8_1_2_REPORT.md) conservando las condiciones de impresión en el motor. Cada fase siguiente requiere autorización, rama desde develop, incidencia, pruebas y PR propio. No cambiar una regla biológica en una extracción.
 
 | Fase y orden | Responsabilidad, dependencias y contrato | Estado, riesgo y protección | Reversión |
 |---|---|---|---|
