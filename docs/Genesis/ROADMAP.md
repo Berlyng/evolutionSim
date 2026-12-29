@@ -15,7 +15,7 @@
 | 18 | Exploración, colonización e interacción entre civilizaciones. |
 | 19 | Detectar hitos, exportar datos y cronologías, escribir guiones trazables e integrar ElevenLabs, Higgsfield y FFmpeg. |
 
-La autorización actual llega a 8.1.3, encapsulación estructural del estado. Cada transición requerirá sus propias hipótesis, criterios y autorización.
+La autorización actual llega a [8.1.4](../Audits/PHASE_8_1_4_REPORT.md), unificación incremental de las rutas biológicas normal y rápida. La modularización del ciclo queda pendiente de una autorización independiente.
 
 ## Desglose de 8.1
 
