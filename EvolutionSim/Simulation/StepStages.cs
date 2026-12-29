@@ -65,4 +65,273 @@ internal static class StepStages
         int migrations = migration.Migrate(state.Population, state.World);
         return (localMovements, migrations);
     }
+
+    // Solo en la ruta completa, después de migrar y antes del coste parental.
+    internal static (
+        Dictionary<int, (int Alive, int Adults, int EnergyReady, int CooldownReady,
+            int Candidates, double AverageEnergy, double AverageMaxEnergy)> Eligibility,
+        Dictionary<int, Dictionary<int, int>> CandidatesByPatch,
+        Dictionary<int, HashSet<Guid>> CandidateIds)
+        CaptureEligibility(SimulationState state, double reproductionThreshold)
+    {
+        Dictionary<int,
+            (
+                int Alive,
+                int Adults,
+                int EnergyReady,
+                int CooldownReady,
+                int Candidates,
+                double AverageEnergy,
+                double AverageMaxEnergy
+            )> reproductiveEligibilityByRegion =
+                new();
+
+
+        Dictionary<int, Dictionary<int, int>>
+            reproductiveCandidatesByPatch =
+                new();
+
+
+        Dictionary<int, HashSet<Guid>>
+            reproductiveCandidateIdsByRegion =
+                state.World.Regions
+                    .ToDictionary(
+                        region =>
+                            region.Id,
+
+                        region =>
+                            new HashSet<Guid>()
+                    );
+
+
+        foreach (
+            Region diagnosticRegion
+            in state.World.Regions
+        )
+        {
+            List<Organism> livingRegionalOrganisms =
+                state.Population
+                    .Where(
+                        organism =>
+                            organism.IsAlive
+                            &&
+                            organism.RegionId
+                            ==
+                            diagnosticRegion.Id
+                    )
+                    .ToList();
+
+
+            int adultCount =
+                0;
+
+            int energyReadyCount =
+                0;
+
+            int cooldownReadyCount =
+                0;
+
+            int candidateCount =
+                0;
+
+
+            Dictionary<int, int> patchCandidateCounts =
+                diagnosticRegion.Patches
+                    .ToDictionary(
+                        patch =>
+                            patch.Id,
+
+                        patch =>
+                            0
+                    );
+
+
+            foreach (
+                Organism diagnosticOrganism
+                in livingRegionalOrganisms
+            )
+            {
+                Patch diagnosticPatch =
+                    state.World.GetPatch(
+                        diagnosticOrganism.PatchId
+                    );
+
+
+                double diagnosticLocalTemperature =
+                    diagnosticPatch.GetLocalTemperature(
+                        diagnosticRegion.Temperature
+                    );
+
+
+                bool isAdult =
+                    diagnosticOrganism.Age
+                    >=
+                    diagnosticOrganism.ReproductiveAge;
+
+
+                bool hasEnoughEnergy =
+                    diagnosticOrganism.Energy
+                    >=
+                    reproductionThreshold;
+
+
+                double thermalFitness =
+                    diagnosticOrganism.GetThermalFitness(
+                        diagnosticLocalTemperature
+                    );
+
+
+                int effectiveCooldown =
+                    (int)Math.Ceiling(
+                        diagnosticOrganism.ReproductionCooldown
+                        /
+                        thermalFitness
+                    );
+
+
+                int cyclesSinceLastReproduction =
+                    diagnosticOrganism.Age
+                    -
+                    diagnosticOrganism.LastReproductionAge;
+
+
+                bool isCooldownReady =
+                    isAdult
+                    &&
+                    cyclesSinceLastReproduction
+                    >=
+                    effectiveCooldown;
+
+
+                //
+                // Usamos CanReproduce() para el conteo final de
+                // candidatos, de modo que el diagnóstico permanezca
+                // alineado con la lógica real del organismo.
+                //
+
+                bool isRealCandidate =
+                    hasEnoughEnergy
+                    &&
+                    diagnosticOrganism.CanReproduce(
+                        diagnosticLocalTemperature
+                    );
+
+
+                if (
+                    isAdult
+                )
+                {
+                    adultCount++;
+                }
+
+
+                if (
+                    hasEnoughEnergy
+                )
+                {
+                    energyReadyCount++;
+                }
+
+
+                if (
+                    isCooldownReady
+                )
+                {
+                    cooldownReadyCount++;
+                }
+
+
+                if (
+                    isRealCandidate
+                )
+                {
+                    candidateCount++;
+
+
+                    reproductiveCandidateIdsByRegion[
+                        diagnosticRegion.Id
+                    ].Add(
+                        diagnosticOrganism.Id
+                    );
+
+
+                    if (
+                        patchCandidateCounts.ContainsKey(
+                            diagnosticOrganism.PatchId
+                        )
+                    )
+                    {
+                        patchCandidateCounts[
+                            diagnosticOrganism.PatchId
+                        ]++;
+                    }
+                }
+            }
+
+
+            double averageEnergy =
+                livingRegionalOrganisms.Count > 0
+
+                    ?
+
+                    livingRegionalOrganisms.Average(
+                        organism =>
+                            organism.Energy
+                    )
+
+                    :
+
+                    0;
+
+
+            double averageMaxEnergy =
+                livingRegionalOrganisms.Count > 0
+
+                    ?
+
+                    livingRegionalOrganisms.Average(
+                        organism =>
+                            organism.MaxEnergy
+                    )
+
+                    :
+
+                    0;
+
+
+            reproductiveEligibilityByRegion[
+                diagnosticRegion.Id
+            ] =
+            (
+                Alive:
+                    livingRegionalOrganisms.Count,
+
+                Adults:
+                    adultCount,
+
+                EnergyReady:
+                    energyReadyCount,
+
+                CooldownReady:
+                    cooldownReadyCount,
+
+                Candidates:
+                    candidateCount,
+
+                AverageEnergy:
+                    averageEnergy,
+
+                AverageMaxEnergy:
+                    averageMaxEnergy
+            );
+
+
+            reproductiveCandidatesByPatch[
+                diagnosticRegion.Id
+            ] =
+                patchCandidateCounts;
+        }
+
+        return (reproductiveEligibilityByRegion, reproductiveCandidatesByPatch, reproductiveCandidateIdsByRegion);
+    }
 }
