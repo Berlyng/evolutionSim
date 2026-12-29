@@ -534,4 +534,20 @@ internal static class StepStages
 
         return populationAtStart + births - state.Population.Count;
     }
+
+    internal static void UpdateSpecies(SimulationState state, int cycle, int interval,
+        SpeciesDetectionSystem detector, SpeciesHistoryTracker history, SimulationPresenter? presenter)
+    {
+        if (cycle % interval == 0)
+        {
+            state.ReplaceDetectedSpecies(detector.Detect(state.Population, cycle));
+            history.RecordDetection(cycle: cycle, detectedSpecies: state.DetectedSpecies,
+                simulationExtinct: state.Population.Count == 0);
+            presenter?.Detector(cycle, state.DetectedSpecies.Count, detector.PendingCandidateCount);
+        }
+        else if (state.Population.Count == 0)
+        {
+            history.RecordSimulationExtinction(cycle);
+        }
+    }
 }

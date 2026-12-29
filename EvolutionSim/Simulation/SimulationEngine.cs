@@ -398,44 +398,8 @@ public sealed class SimulationEngine
                     );
 
 
-            // ========================================================
-            // 14. ESPECIES
-            // ========================================================
-
-            if (
-                cycle
-                %
-                speciesDetectionInterval
-                ==
-                0
-            )
-            {
-                RefreshSpecies(state, speciesDetectionSystem, cycle);
-
-                _speciesHistoryTracker.RecordDetection(
-                    cycle:
-                        cycle,
-                    detectedSpecies:
-                        state.DetectedSpecies,
-                    simulationExtinct:
-                        state.Population.Count == 0
-                );
-
-
-                _presenter.Detector(cycle, state.DetectedSpecies.Count, speciesDetectionSystem.PendingCandidateCount);
-            }
-
-
-            if (
-                state.Population.Count == 0
-                &&
-                cycle % speciesDetectionInterval != 0
-            )
-            {
-                _speciesHistoryTracker.RecordSimulationExtinction(
-                    cycle
-                );
-            }
+            StepStages.UpdateSpecies(state, cycle, speciesDetectionInterval,
+                speciesDetectionSystem, _speciesHistoryTracker, _presenter);
 
 
             MorphologyDivergenceAnalysis?
@@ -2283,15 +2247,6 @@ public sealed class SimulationEngine
         }
     }
 
-    private static void RefreshSpecies(
-        SimulationState state,
-        SpeciesDetectionSystem speciesDetectionSystem,
-        int cycle)
-    {
-        state.ReplaceDetectedSpecies(
-            speciesDetectionSystem.Detect(state.Population, cycle));
-    }
-
     private SimulationStepResult RunFastExperimentTail(
         int cycle,
         int populationAtStart,
@@ -2323,42 +2278,8 @@ public sealed class SimulationEngine
 
         int deaths = StepStages.ClosePopulation(state, newborns, carcassSystem, populationAtStart, births);
 
-
-        // ============================================================
-        // 14. ESPECIES — MISMA FRECUENCIA
-        // ============================================================
-
-        if (
-            cycle
-            %
-            config.SpeciesDetectionInterval
-            ==
-            0
-        )
-        {
-            RefreshSpecies(state, speciesDetectionSystem, cycle);
-
-            _speciesHistoryTracker.RecordDetection(
-                cycle:
-                    cycle,
-                detectedSpecies:
-                    state.DetectedSpecies,
-                simulationExtinct:
-                    state.Population.Count == 0
-            );
-        }
-
-
-        if (
-            state.Population.Count == 0
-            &&
-            cycle % config.SpeciesDetectionInterval != 0
-        )
-        {
-            _speciesHistoryTracker.RecordSimulationExtinction(
-                cycle
-            );
-        }
+        StepStages.UpdateSpecies(state, cycle, config.SpeciesDetectionInterval,
+            speciesDetectionSystem, _speciesHistoryTracker, presenter: null);
 
 
         // ============================================================
