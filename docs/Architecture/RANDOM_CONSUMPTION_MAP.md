@@ -13,3 +13,7 @@ SimulationFactory:69–85 crea tres instancias por motor. Las líneas indican si
 | L = s+2000 | GenomeRecombiner:180,198 recorre identificadores ordenados. Un sorteo elige copia compartida o transmisión unilateral. GenomeMutator:185–224 prueba pérdida, activación y valor, con amplitud condicional. Luego duplicación e innovación :260–326. CreateUniqueLocusId:362 puede repetir NextInt64 ante colisiones. |
 
 El orden entre flujos también importa, pues el número de crías cambia con decisiones previas. Guid.NewGuid en Organism:873 identifica instancias sin consumir R, C o L. Los GUID intervienen en igualdad, deduplicación y seguimiento. Se traducen a ordinales en el diagnóstico. El detector, historia, estadísticas e impresión no sortean. Ordenar antes de calcular una clave aleatoria, paralelizar individuos o materializar dos veces una consulta con ruido cambia el contrato.
+
+## Fase 8.1.4
+
+Reproduce pasa la misma lista y el mismo SexualReproductionSystem una vez por ciclo. No cambia el orden de R y L. El resto de auxiliares carece de sorteos. El flujo C precede a la bifurcación. [Matriz de riesgos](EXECUTION_MODE_MATRIX.md).

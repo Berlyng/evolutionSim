@@ -54,3 +54,7 @@ Los mapas dependen de registros de entrada y salida dentro del mismo ensamblado.
 ## Estado en 8.1.3
 
 El panel usa SimulationController.State.AsReadOnly() al refrescar. La vista depende del estado, que conserva los objetos originales. Las rutas del motor siguen dependiendo de SimulationSystems y de las listas concretas para cálculos existentes. Sólo la instalación de listas y la incorporación de crías pasan por métodos internos. [Diagrama y métricas](STATE_ENCAPSULATION.md).
+
+## Fase 8.1.4
+
+Step y RunFastExperimentTail usan cinco auxiliares privados estáticos del motor. Reciben dependencias existentes sin crear servicios, campos o dependencias de proyecto. [Inventario](SHARED_BIOLOGICAL_OPERATIONS.md).

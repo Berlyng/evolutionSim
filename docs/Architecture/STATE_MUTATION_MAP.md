@@ -31,3 +31,7 @@ sequenceDiagram
 ```
 
 El diagrama resume los puntos coincidentes. Las rutas normal y rápida conservan cuerpos separados y ventanas de observación distintas. El filtro LINQ conserva su única materialización por ruta. Ninguna mutación B a G se ha unificado.
+
+## Fase 8.1.4
+
+AddNewbornsAndRegisterDeaths anexa sobre la referencia vigente. ReplaceWithSurvivors sustituye después de observar las bajas. RefreshSpecies publica antes de la historia. [Efectos por etapa](BIOLOGICAL_SIDE_EFFECTS.md).
