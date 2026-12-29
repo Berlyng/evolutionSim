@@ -368,23 +368,7 @@ public sealed class SimulationEngine
             // 6. MUERTES NATURALES
             // ========================================================
 
-            foreach (
-                Organism organism
-                in state.Population
-            )
-            {
-                if (
-                    organism.IsAlive
-                )
-                {
-                    continue;
-                }
-
-
-                carcassSystem.RegisterDeath(
-                    organism
-                );
-            }
+            RegisterDeaths(state, carcassSystem);
 
 
             //
@@ -2898,15 +2882,7 @@ public sealed class SimulationEngine
         state.AddNewborns(newborns);
 
         // Revisit deaths after movement and reproduction, before filtering.
-        foreach (Organism organism in state.Population)
-        {
-            if (organism.IsAlive)
-            {
-                continue;
-            }
-
-            carcassSystem.RegisterDeath(organism);
-        }
+        RegisterDeaths(state, carcassSystem);
     }
 
     private static int ReplaceWithSurvivors(
@@ -2920,6 +2896,21 @@ public sealed class SimulationEngine
                 .ToList());
 
         return populationAtStart + births - state.Population.Count;
+    }
+
+    // Both scans are intentional. CarcassSystem deduplicates by organism ID
+    // within a cycle, including kills already registered during feeding.
+    private static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
+    {
+        foreach (Organism organism in state.Population)
+        {
+            if (organism.IsAlive)
+            {
+                continue;
+            }
+
+            carcassSystem.RegisterDeath(organism);
+        }
     }
 
     private SimulationStepResult RunFastExperimentTail(
