@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-30",
+  "os": "Windows 10 Pro 10.0.19045 x64",
+  "cpu": "Intel Core i5-10505 3.20GHz",
+  "cores": 6,
+  "logical": 12,
+  "cpuLoadPercentSnapshot": 18,
+  "ramKiB": 33284164,
+  "freeKiB": 18050968,
+  "freeDiskBytes": 103496773632,
+  "sdk": "10.0.405",
+  "runtime": "10.0.16",
+  "build": "Release",
+  "serverGC": false,
+  "availableGC": 34082983936,
+  "tiering": "runtime default",
+  "trace": "9.0.661903",
+  "base": "4d024b4f52bafd2656b74e3f773656731790df40",
+  "previous": "df249dfe07e149ed6412d425ffadb37fa190116d",
+  "previous13": "7c87e4f1ecb21b4fc26fc931073a911ae272db23",
+  "audit": "f0552740a6da8bd52530d1df820e18acbf31b711"
+}
