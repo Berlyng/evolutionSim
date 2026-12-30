@@ -1,5 +1,5 @@
 param([Parameter(Mandatory)][string]$Destination)
-# Exclusivo de 4d024b4. Trabaja en una copia nueva fuera del repositorio.
+# Marcadores de 4d024b4 y del motor sin el avance duplicado de #20.
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $dir=[IO.Path]::GetFullPath($Destination,(Get-Location).Path)
@@ -16,14 +16,17 @@ foreach($part in 'EvolutionSim','tests/Observe'){
 }
 $path="$dir/EvolutionSim/Simulation/SimulationEngine.cs"
 $lines=Get-Content $path
-if ($lines.Count -ne 2718 -or $lines[262] -notmatch 'AdvanceEnvironment'){throw 'Revisión incompatible'}
+$offset=2718-$lines.Count
+if ($offset -notin 0,4 -or $lines[262-$offset] -notmatch 'AdvanceEnvironment' -or
+    $lines[2231-$offset] -notmatch 'return stepResult'){throw 'Revisión incompatible'}
 $marks=@{263='Environment';265='Feed';267='Energy';270='Move';272='Dispatch';328='MigrationTracker';
 333='Eligibility';341='Reproduce';349='Parents';353='Close';355='BoomBust';401='Census';
 403='StatisticsAndProjections';1511='Result';1550='PresentationAndReports';
 2271='Reproduce';2279='Close';2281='Census';2283='FastResult'}
 $copy=for($i=1;$i -le $lines.Count;$i++){
-    if($marks.ContainsKey($i)){ 'StageProbe.Mark("'+$marks[$i]+'");' }
-    if($i -eq 2232){'StageProbe.Mark(null);'}
+    $line=$i+$offset
+    if($marks.ContainsKey($line)){ 'StageProbe.Mark("'+$marks[$line]+'");' }
+    if($line -eq 2232){'StageProbe.Mark(null);'}
     $lines[$i-1]
 }
 Set-Content $path $copy

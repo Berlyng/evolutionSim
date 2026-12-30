@@ -113,8 +113,8 @@ public class StateOwnershipTests
         Assert.Null(c.Step());
         state.AdvanceTo(2);
         Assert.Throws<InvalidOperationException>(() => state.AdvanceTo(1));
-        state.AdvanceTo(3);
-        Assert.Equal(3, view.CurrentCycle);
+        Assert.Throws<InvalidOperationException>(() => state.AdvanceTo(3));
+        Assert.Equal(2, view.CurrentCycle);
         Assert.Equal(2, state.World.Cycle);
     }
 }

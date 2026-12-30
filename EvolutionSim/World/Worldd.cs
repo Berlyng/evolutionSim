@@ -37,6 +37,9 @@ public class Worldd
 
 
     public int Cycle { get; private set; }
+    private bool _boundToSimulation;
+
+    internal void BindToSimulation() => _boundToSimulation = true;
 
 
     public Worldd(
@@ -270,6 +273,14 @@ public class Worldd
 
 
     public void AdvanceCycle()
+    {
+        if (_boundToSimulation)
+            throw new InvalidOperationException("Use SimulationEngine.Step to advance a bound world.");
+
+        AdvanceSimulationCycle();
+    }
+
+    internal void AdvanceSimulationCycle()
     {
         Cycle++;
 

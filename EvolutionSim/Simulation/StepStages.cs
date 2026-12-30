@@ -16,7 +16,7 @@ internal static class StepStages
     {
         climate.AdvanceCycle(world, cycle);
         plants.CaptureBeforeGrowth(world);
-        world.AdvanceCycle();
+        world.AdvanceSimulationCycle();
         plants.CaptureAfterGrowth(world);
         carcasses.AdvanceCycle(world);
     }
