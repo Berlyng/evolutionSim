@@ -1,0 +1,7 @@
+# Integridad numérica del colector
+
+Base 556b9bd. En un proceso de diagnóstico se llamó Capture con lista vacía y se enumeraron las propiedades double no finitas. Se observaron 16, incluida AverageSpeed. Antes de corregir, tres de cinco casos nuevos fallaron al serializar instantáneas vacías. La caracterización anterior de TerminalTests se conserva como evidencia histórica y se actualizó su expectativa.
+
+NumericalIntegrityTests cubre JSON estricto de ida y vuelta, cada media, extremo y desviación vacía, recursos y eventos reales. Una muestra de un fundador comprueba edad cero observada. Cuatro fundadores verifican estadísticas y serialización no vacías. Una muestra corrupta conserva NaN e infinito. En ambos modos se vacía una región y después se extingue la población. Se serializan los resultados anterior y terminal, se verifican bajas y se comprueba que Step posterior devuelve null. La rama rápida omite regiones intermedias según contrato.
+
+Ejecutar `dotnet test EvolutionSim.Tests -c Release --filter "FullyQualifiedName~NumericalIntegrityTests|FullyQualifiedName~TerminalTests|FullyQualifiedName~BalanceTests"`. Ocho casos dirigidos aprobados. Las comprobaciones de escritorio corresponden a compilación y datos de SimulationStepResult, sin prueba visual. El exportador conserva #8. La campaña de Observe solo exporta filas con población positiva y la rama vacía requiere los casos específicos anteriores.

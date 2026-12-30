@@ -3,11 +3,11 @@ using EvolutionSim.Statistics;
 public class TerminalTests
 {
     [Fact]
-    public void EmptyCollectorCurrentlyReturnsUndefinedMean()
+    public void EmptyCollectorMarksMissingMeanWithZeroPopulation()
     {
         var snapshot = SimulationStatisticsCollector.Capture(0, [], 0, 0, WorldFactory.CreateDefault(), 0);
         Assert.Equal(0, snapshot.Population);
-        Assert.True(double.IsNaN(snapshot.AverageSpeed));
+        Assert.Equal(0d, snapshot.AverageSpeed);
     }
 
     [Fact]
