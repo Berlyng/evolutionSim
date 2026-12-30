@@ -12,6 +12,15 @@
 /// </summary>
 public static class GenomeTraitCatalog
 {
+    // Solo se construye aquí con arrays privados. No se expone IList ni SyncRoot.
+    private sealed class CatalogList<T>(T[] items) : IReadOnlyList<T>
+    {
+        public int Count => items.Length;
+        public T this[int index] => items[index];
+        public IEnumerator<T> GetEnumerator() => ((IEnumerable<T>)items).GetEnumerator();
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+    }
+
     private static readonly IReadOnlyDictionary<
         GenomeTraitId,
         GenomeTraitDefinition
@@ -229,8 +238,8 @@ public static class GenomeTraitCatalog
     {
         get;
     } =
-        new[]
-        {
+        new CatalogList<GenomeTraitId>(
+        [
             GenomeTraits.Speed,
             GenomeTraits.Size,
             GenomeTraits.Metabolism,
@@ -242,7 +251,7 @@ public static class GenomeTraitCatalog
             GenomeTraits.RiskTolerance,
             GenomeTraits.ScavengingDrive,
             GenomeTraits.MateSelectivity
-        };
+        ]);
 
 
     /// <summary>
@@ -259,8 +268,8 @@ public static class GenomeTraitCatalog
     {
         get;
     } =
-        new[]
-        {
+        new CatalogList<GenomeTraitId>(
+        [
             GenomeTraits.Speed,
             GenomeTraits.Size,
             GenomeTraits.Metabolism,
@@ -272,7 +281,7 @@ public static class GenomeTraitCatalog
             GenomeTraits.RiskTolerance,
             GenomeTraits.ScavengingDrive,
             GenomeTraits.MateSelectivity
-        };
+        ]);
 
 
     /// <summary>
@@ -288,10 +297,8 @@ public static class GenomeTraitCatalog
 
     public static IReadOnlyCollection<
         GenomeTraitDefinition
-    > Definitions =>
-        DefinitionsById
-            .Values
-            .ToArray();
+    > Definitions { get; } =
+        new CatalogList<GenomeTraitDefinition>(DefinitionsById.Values.ToArray());
 
 
     public static bool IsKnown(
