@@ -1,0 +1,9 @@
+# Inmutabilidad del catálogo
+
+En ad9808c las propiedades IReadOnlyList de GenomeTraitCatalog devolvían arrays. Un cast permitía alterar todas las simulaciones. GeneticDistanceOrder e InheritanceOrder compartían el mismo almacenamiento y MutationOrder otro. Definitions entregaba una copia independiente por consulta.
+
+Se conservan las firmas. CatalogList es una clase privada sellada inicializada únicamente con arrays nuevos privados. Expone Count, indexador de lectura y enumeración. No implementa IList, IList<T> ni ICollection no genérica, por lo que tampoco publica SyncRoot. Se prefirió esta superficie mínima a Array.AsReadOnly y ReadOnlyCollection, que incluyen interfaces históricas de colección. ImmutableArray no es necesario. Definitions materializa una sola vez los valores del diccionario privado, ya inicializado. La lista de herencia se comparte intencionadamente con distancia. Quien necesite editar una copia debe obtener su propio ToArray.
+
+Los identificadores son record struct de solo lectura con cadenas. Cada definición es un record sellado con propiedades init de tipos valor y un identificador. Una expresión with crea otro objeto. No hay enlaces públicos a datos internos mutables. Se garantiza la protección frente a consumidores ordinarios, sin prometer resistencia a reflexión privada, manipulación de memoria ni cambios futuros en los tipos de elemento.
+
+El orden de los once rasgos sigue explícito. GenomeRecombiner.Combine y la construcción de Genome usan herencia. GeneticDistanceCalculator.Calculate itera ese mismo orden. GenomeMutator.Mutate mantiene ExplorationDrive antes de MeatAdaptation. Los consumidores indirectos de selección, especiación y observación reciben las mismas definiciones y no se crea un catálogo por organismo. No cambia ningún generador ni la genética estructural.
