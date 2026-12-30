@@ -9,3 +9,7 @@ El objetivo futuro es reanudar desde una frontera estable de paso. La propuesta 
 5. Probar dos ejecuciones gemelas con cortes antes y después de censos, extinción y cierre rápido. Comparar cada estado posterior, incluyendo energía, ascendencia, recursos, censo, historia y salida. Definir rechazo explícito de versiones incompatibles.
 
 Hasta resolver esos puntos no se puede prometer una reanudación exacta en C3000. El código actual no guarda ni carga simulaciones.
+
+## Contratos de 8.1.7-A
+
+Guardar un único índice en un límite estable y restaurar explícitamente el mundo completo. AdvanceTo no es una vía de restauración. Versionar los tres órdenes y metadatos genéticos, además del estado de los generadores. Conservar Population junto con cada instantánea para distinguir falta de muestra. La compatibilidad con JSON de una instantánea no constituye persistencia del motor.
