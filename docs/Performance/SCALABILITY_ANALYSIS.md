@@ -1,5 +1,7 @@
 # Escala de población
 
+En la [extensión a 500 y 1000 ciclos](../../experiments/phase-8.1.6/deep/runs.jsonl) se utilizaron procesos nuevos para los siete tamaños que alcanzaron C100. Todos completaron C500. Con límite 1000, 500 y 2500 fundadores se extinguieron en C645 y C597. Los otros cinco alcanzaron C1000. Con 25000 fundadores se observaron 6807403 organismos-paso, 198 como mínimo, 9119 al cierre y 92,95 MB de pico en 25,18 s. No se extendió el caso de 50000 tras la extinción.
+
 [Serie completa](../../experiments/phase-8.1.6/scale/runs.jsonl) · [Medidas derivadas](../../experiments/phase-8.1.6/summaries/series.csv)
 
 Semilla 42, modo rápido, ambiente original. Una ejecución independiente en frío por N y límite 0, 1, 10, 100. En 0 se construyó con límite 1 sin llamar a Step. El ciclo final incorpora diagnósticos completos. La tabla usa el último intento de cada tamaño, tiempo medio de Step y pico residente del proceso.

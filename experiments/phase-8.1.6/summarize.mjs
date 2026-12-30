@@ -5,7 +5,7 @@ mkdirSync('summaries',{recursive:true})
 const read = p => existsSync(p) ? readFileSync(p,'utf8').trim().split(/\r?\n/).filter(Boolean).map(s=>JSON.parse(s)) : []
 const avg = a => a.reduce((s,n)=>s+n,0)/a.length
 const round = n => +n.toFixed(5)
-const runs=['paired','extended','scale','long'].flatMap(series=>read(series+'/runs.jsonl').map(r=>({...r,series})))
+const runs=['paired','extended','scale','long','deep','extra'].flatMap(series=>read(series+'/runs.jsonl').map(r=>({...r,series})))
 const keys=['series','revision','mode','seed','initial','limit']
 const grouped=Object.groupBy(runs,r=>keys.map(k=>r[k]).join(','))
 const rows=[]
