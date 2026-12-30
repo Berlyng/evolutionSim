@@ -11,7 +11,11 @@ static bool Fast(string mode) => mode switch
     _ => throw new ArgumentException("normal | fast")
 };
 
-if (args is ["verify-modes", var normal, var fast, var trajectory, var end])
+if (args is ["bench", var route16, var seed16, var n16, var c16, var warm16, var sample16,
+    var seconds16, var mb16, var file16, var rev16])
+    Benchmark.Run(route16, int.Parse(seed16), int.Parse(n16), int.Parse(c16), int.Parse(warm16),
+        int.Parse(sample16), int.Parse(seconds16), int.Parse(mb16), file16, rev16);
+else if (args is ["verify-modes", var normal, var fast, var trajectory, var end])
     ProjectionTrace.VerifyModes(normal, fast, trajectory, int.Parse(end));
 else if (args is ["project-finish", var fullPath, var sourceSeed, var routeName, var maximum, var cutoff])
     ProjectionTrace.Record(fullPath, int.Parse(sourceSeed), Fast(routeName), int.Parse(maximum), int.Parse(cutoff), true);
