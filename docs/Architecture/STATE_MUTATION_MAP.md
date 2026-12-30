@@ -7,7 +7,7 @@
 | C · Ambiental | ClimateSystem.AdvanceCycle, Region.SetTemperature, Worldd.AdvanceCycle, Grow, Consume, RegisterDeath y ConsumeFromPatch cambian temperaturas y reservas. | Se respetan el orden, los dos registros de bajas y la deduplicación. |
 | D · Histórica | Detect mantiene núcleos, candidatos e IDs. RecordDetection y RecordSimulationExtinction mantienen historia y eventos. | Se conserva la actualización posterior al reemplazo y la extinción fuera de intervalo. |
 | E · Estadística | Capturas vegetales, RegisterMigrations, Calculate de inmigración y BoomBust, resúmenes y resultados. | Sin duplicar llamadas en rápido ni cerrar huecos de #7. |
-| F · Temporal | Step llama AdvanceTo una vez, el mundo avanza por separado. El controlador cambia IsRunning, LastResult o reconstruye el motor. | Retrocesos rechazados. Salto público conservado por compatibilidad (#20). |
+| F · Temporal | Step autoriza AdvanceSimulationCycle en la etapa ambiental. El estado consulta el reloj del mundo. | Se rechazan los saltos y el avance directo del mundo vinculado (#20). |
 | G · Aleatoria | Tres Random de fábrica, consumo en sistemas y GUID de identidad. | Ningún sorteo en los nuevos métodos. Orden previo en [mapa RNG](RANDOM_CONSUMPTION_MAP.md). |
 
 ```mermaid
@@ -16,7 +16,7 @@ sequenceDiagram
     participant S as Estado
     participant D as Detector
     participant H as Historial
-    E->>S: AdvanceTo
+    E->>S: Leer CurrentCycle y calcular el índice siguiente
     Note over E,S: Ambiente, alimentación, gasto y movimiento
     Note over E,S: Reproducción y capturas según modo
     E->>S: AddNewborns en lista vigente
