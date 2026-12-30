@@ -1,0 +1,13 @@
+# Medición de 8.1.6
+
+[Entorno y revisiones](../../experiments/phase-8.1.6/environment/host.json). Windows 10 Pro x64, i5-10505 con 6 núcleos y 12 hilos visibles, 31,74 GiB de RAM visible, 17,21 GiB libres al consultar. Sin cuota de CPU conocida. El GC de estación de trabajo informa 34 082 983 936 bytes disponibles. Compilación escalonada y afinidad predeterminadas, sin depurador. Carga total instantánea inicial 18 %, equipo de uso compartido sin aislamiento de frecuencia. Las campañas cronometradas se hicieron en serie, sin ejecutar compilaciones simultáneas de esas versiones. Puede haber actividad del sistema y tareas ligeras de documentación y Git.
+
+Release con SDK 10.0.405, runtime 10.0.16. Se reutiliza Observe con Stopwatch, GC, Process y el dotnet-trace externo ya disponible (9.0.661903). Node 24.24.0 para análisis y SVG sin paquetes. Ninguna dependencia de producción nueva. Se prefirieron procesos completos a microbenchmarks de BenchmarkDotNet porque el estado y la población evolucionan. No se instalaron herramientas.
+
+## Diseño
+
+Cada fila se obtuvo en un proceso nuevo. A–D con semilla 42, Default, 1000 fundadores y salida nula. Antes de medir se ejecutan 30 ciclos en otro motor y una recolección. Solo cambia la biblioteca de producción entre df249df y 4d024b4, usando la copia archivada de 8.1.4 y el mismo ejecutable Observe. Cinco pares por modo en C100 y dos en C1000, invirtiendo el orden en cada par. La serie de estrés arranca en frío. Los límites cortos son cierres verdaderos, no cortes intermedios. No se eliminaron muestras. Desviación muestral, CV en porcentaje y mediana de los dos centrales para n par. Sin percentiles por falta de repeticiones.
+
+Tiempo total desde la fábrica hasta el final del bucle. init aísla la creación, stepTime suma las llamadas Step, worst es el máximo. El resto incluye control y observación externa. Se excluyen calentamiento, serialización final, exportación a disco y cierre del proceso del tiempo, pero el pico residente cubre el proceso. No se cronometró la exportación CSV por separado. processed suma población al inicio de cada paso. Los bytes incluyen inicialización. Los contadores de GC y pausas son diferencias respecto al final del calentamiento. La observación periódica de long añade lecturas y copias de historia, por eso se separa de extended.
+
+El supervisor consulta RSS cada 250 ms y aplica 1200 MB decimales y diez segundos de margen sobre el presupuesto interno. El motor de prueba comprueba tiempo y heap al terminar cada paso. Con perfilador, el supervisor externo observa al perfilador y el límite interno al proceso observado. Ningún escenario se ejecuta automáticamente por push. [Comandos y datos](../../experiments/phase-8.1.6/README.md).
