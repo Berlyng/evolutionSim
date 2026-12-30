@@ -260,151 +260,14 @@ public sealed class SimulationEngine
             int populationAtStart =
                 state.Population.Count;
 
+            StepStages.AdvanceEnvironment(state.World, cycle, climateSystem, plantResourceCycleTracker, carcassSystem);
 
-            // ========================================================
-            // 1. CLIMA
-            // ========================================================
+            FeedingResult feedingResult = StepStages.Feed(state, feedingSystem, energyPerFoodUnit);
 
-            climateSystem.AdvanceCycle(
-                state.World,
-                cycle
-            );
+            var plantResourceStatistics = StepStages.ApplyEnergyCosts(
+                state, carcassSystem, plantResourceCycleTracker);
 
-
-            // ========================================================
-            // 2. PLANTAS
-            // ========================================================
-
-            // Snapshot pasivo antes de la regeneración.
-            // No modifica el estado ni consume Random.
-            plantResourceCycleTracker.CaptureBeforeGrowth(
-                state.World
-            );
-
-
-            state.World.AdvanceCycle();
-
-
-            // Snapshot inmediatamente después de Grow() y antes
-            // de cualquier consumo vegetal del ciclo.
-            plantResourceCycleTracker.CaptureAfterGrowth(
-                state.World
-            );
-
-
-            // ========================================================
-            // 3. CADÁVERES
-            // ========================================================
-
-            carcassSystem.AdvanceCycle(
-                state.World
-            );
-
-
-            // ========================================================
-            // 4. ALIMENTACIÓN
-            // ========================================================
-            //
-            // EXPERIMENTO CONTROLADO:
-            //
-            // Los organismos que siguen vivos al inicio del ciclo
-            // tienen una oportunidad de alimentarse con los recursos
-            // disponibles después de la regeneración vegetal.
-            //
-            // No se modifica cuánto comen, cuánto obtienen de energía
-            // ni ninguna probabilidad. Solo cambia el orden temporal.
-            //
-
-            FeedingResult feedingResult =
-                feedingSystem.Feed(
-                    state.Population,
-                    state.World,
-                    energyPerFoodUnit
-                );
-
-
-            // ========================================================
-            // 5. ENERGÍA Y ENVEJECIMIENTO
-            // ========================================================
-
-            foreach (
-                Organism organism
-                in state.Population
-            )
-            {
-                if (
-                    !organism.IsAlive
-                )
-                {
-                    continue;
-                }
-
-
-                Region region =
-                    state.World.GetRegion(
-                        organism.RegionId
-                    );
-
-
-                Patch patch =
-                    state.World.GetPatch(
-                        organism.PatchId
-                    );
-
-
-                double localTemperature =
-                    patch.GetLocalTemperature(
-                        region.Temperature
-                    );
-
-
-                organism.ConsumeEnergy(
-                    localTemperature
-                );
-            }
-
-
-            // ========================================================
-            // 6. MUERTES NATURALES
-            // ========================================================
-
-            RegisterDeaths(state, carcassSystem);
-
-
-            //
-            // El balance vegetal se calcula después de la alimentación
-            // y después de determinar los sobrevivientes del ciclo.
-            // La biomasa vegetal no cambia durante estos dos últimos
-            // pasos; esto mantiene Bio/ind asociado a la población viva.
-            //
-            List<PlantResourceRegionStatistics>
-                plantResourceStatistics =
-                    plantResourceCycleTracker.CalculateAfterFeeding(
-                        state.Population,
-                        state.World
-                    );
-
-
-            // ========================================================
-            // 7. MOVIMIENTO LOCAL ENTRE PATCHES
-            // ========================================================
-
-            int localMovements =
-                patchMovementSystem.Move(
-                    state.Population,
-                    state.World
-                );
-
-
-            // ========================================================
-            // 8. MIGRACIÓN ENTRE REGIONES
-            // ========================================================
-
-            int migrations =
-                migrationSystem.Migrate(
-                    state.Population,
-                    state.World
-                );
+            var (localMovements, migrations) = StepStages.Move(state, patchMovementSystem, migrationSystem);
 
 
             // ========================================================
@@ -467,294 +330,15 @@ public sealed class SimulationEngine
                 migrationSystem.LastMigrationEvents
             );
 
-
-            // ========================================================
-            // DIAGNÓSTICO: ELEGIBILIDAD REPRODUCTIVA
-            // ========================================================
-            //
-            // Se calcula EXACTAMENTE después de migración y antes de
-            // reproducción. Por tanto, representa el estado que ve
-            // SexualReproductionSystem al construir sus candidatos.
-            //
-            // No consume Random ni modifica ningún organismo.
-            //
-            // Funnel por región:
-            //
-            // - Vivos
-            // - Adultos
-            // - Energía >= reproductionThreshold
-            // - Adultos con cooldown listo
-            // - Candidatos reales = energía suficiente + CanReproduce
-            //
-            // También contamos los candidatos reales por patch para
-            // detectar si existen candidatos en la región pero están
-            // demasiado fragmentados para formar parejas locales.
-            //
-
-            Dictionary<int,
-                (
-                    int Alive,
-                    int Adults,
-                    int EnergyReady,
-                    int CooldownReady,
-                    int Candidates,
-                    double AverageEnergy,
-                    double AverageMaxEnergy
-                )> reproductiveEligibilityByRegion =
-                    new();
-
-
-            Dictionary<int, Dictionary<int, int>>
-                reproductiveCandidatesByPatch =
-                    new();
-
-
-            Dictionary<int, HashSet<Guid>>
-                reproductiveCandidateIdsByRegion =
-                    state.World.Regions
-                        .ToDictionary(
-                            region =>
-                                region.Id,
-
-                            region =>
-                                new HashSet<Guid>()
-                        );
-
-
-            foreach (
-                Region diagnosticRegion
-                in state.World.Regions
-            )
-            {
-                List<Organism> livingRegionalOrganisms =
-                    state.Population
-                        .Where(
-                            organism =>
-                                organism.IsAlive
-                                &&
-                                organism.RegionId
-                                ==
-                                diagnosticRegion.Id
-                        )
-                        .ToList();
-
-
-                int adultCount =
-                    0;
-
-                int energyReadyCount =
-                    0;
-
-                int cooldownReadyCount =
-                    0;
-
-                int candidateCount =
-                    0;
-
-
-                Dictionary<int, int> patchCandidateCounts =
-                    diagnosticRegion.Patches
-                        .ToDictionary(
-                            patch =>
-                                patch.Id,
-
-                            patch =>
-                                0
-                        );
-
-
-                foreach (
-                    Organism diagnosticOrganism
-                    in livingRegionalOrganisms
-                )
-                {
-                    Patch diagnosticPatch =
-                        state.World.GetPatch(
-                            diagnosticOrganism.PatchId
-                        );
-
-
-                    double diagnosticLocalTemperature =
-                        diagnosticPatch.GetLocalTemperature(
-                            diagnosticRegion.Temperature
-                        );
-
-
-                    bool isAdult =
-                        diagnosticOrganism.Age
-                        >=
-                        diagnosticOrganism.ReproductiveAge;
-
-
-                    bool hasEnoughEnergy =
-                        diagnosticOrganism.Energy
-                        >=
-                        reproductionThreshold;
-
-
-                    double thermalFitness =
-                        diagnosticOrganism.GetThermalFitness(
-                            diagnosticLocalTemperature
-                        );
-
-
-                    int effectiveCooldown =
-                        (int)Math.Ceiling(
-                            diagnosticOrganism.ReproductionCooldown
-                            /
-                            thermalFitness
-                        );
-
-
-                    int cyclesSinceLastReproduction =
-                        diagnosticOrganism.Age
-                        -
-                        diagnosticOrganism.LastReproductionAge;
-
-
-                    bool isCooldownReady =
-                        isAdult
-                        &&
-                        cyclesSinceLastReproduction
-                        >=
-                        effectiveCooldown;
-
-
-                    //
-                    // Usamos CanReproduce() para el conteo final de
-                    // candidatos, de modo que el diagnóstico permanezca
-                    // alineado con la lógica real del organismo.
-                    //
-
-                    bool isRealCandidate =
-                        hasEnoughEnergy
-                        &&
-                        diagnosticOrganism.CanReproduce(
-                            diagnosticLocalTemperature
-                        );
-
-
-                    if (
-                        isAdult
-                    )
-                    {
-                        adultCount++;
-                    }
-
-
-                    if (
-                        hasEnoughEnergy
-                    )
-                    {
-                        energyReadyCount++;
-                    }
-
-
-                    if (
-                        isCooldownReady
-                    )
-                    {
-                        cooldownReadyCount++;
-                    }
-
-
-                    if (
-                        isRealCandidate
-                    )
-                    {
-                        candidateCount++;
-
-
-                        reproductiveCandidateIdsByRegion[
-                            diagnosticRegion.Id
-                        ].Add(
-                            diagnosticOrganism.Id
-                        );
-
-
-                        if (
-                            patchCandidateCounts.ContainsKey(
-                                diagnosticOrganism.PatchId
-                            )
-                        )
-                        {
-                            patchCandidateCounts[
-                                diagnosticOrganism.PatchId
-                            ]++;
-                        }
-                    }
-                }
-
-
-                double averageEnergy =
-                    livingRegionalOrganisms.Count > 0
-
-                        ?
-
-                        livingRegionalOrganisms.Average(
-                            organism =>
-                                organism.Energy
-                        )
-
-                        :
-
-                        0;
-
-
-                double averageMaxEnergy =
-                    livingRegionalOrganisms.Count > 0
-
-                        ?
-
-                        livingRegionalOrganisms.Average(
-                            organism =>
-                                organism.MaxEnergy
-                        )
-
-                        :
-
-                        0;
-
-
-                reproductiveEligibilityByRegion[
-                    diagnosticRegion.Id
-                ] =
-                (
-                    Alive:
-                        livingRegionalOrganisms.Count,
-
-                    Adults:
-                        adultCount,
-
-                    EnergyReady:
-                        energyReadyCount,
-
-                    CooldownReady:
-                        cooldownReadyCount,
-
-                    Candidates:
-                        candidateCount,
-
-                    AverageEnergy:
-                        averageEnergy,
-
-                    AverageMaxEnergy:
-                        averageMaxEnergy
-                );
-
-
-                reproductiveCandidatesByPatch[
-                    diagnosticRegion.Id
-                ] =
-                    patchCandidateCounts;
-            }
+            var (reproductiveEligibilityByRegion, reproductiveCandidatesByPatch, reproductiveCandidateIdsByRegion) =
+                StepStages.CaptureEligibility(state, reproductionThreshold);
 
 
             // ========================================================
             // 9. REPRODUCCIÓN
             // ========================================================
 
-            var (newborns, births) = Reproduce(
+            var (newborns, births) = StepStages.Reproduce(
                 reproductionSystem,
                 state.Population,
                 state.World,
@@ -762,192 +346,12 @@ public sealed class SimulationEngine
                 reproductionCostPerParent,
                 childInitialEnergy);
 
+            var (successfulMatingStatistics, immigrantReproductiveStatistics, birthsByRegion, successfulParentsByRegion) =
+                StepStages.ObserveParents(state, cycle, newborns, reproductiveCandidateIdsByRegion,
+                    successfulMatingStatisticsCalculator, immigrantReproductiveSuccessCalculator);
 
-            // ========================================================
-            // DIAGNÓSTICO: PAREJAS REPRODUCTIVAS REALES
-            // ========================================================
-            //
-            // Cada recién nacido conserva ParentAId y ParentBId.
-            // Reconstruimos exactamente la pareja que produjo cada hijo
-            // y calculamos sus métricas SIN consumir Random y SIN
-            // modificar ninguna regla de reproducción.
-            //
-
-            List<SuccessfulMatingRegionStatistics>
-                successfulMatingStatistics =
-                    successfulMatingStatisticsCalculator.Calculate(
-                        newborns,
-                        state.Population,
-                        state.World
-                    );
-
-
-            // ========================================================
-            // DIAGNÓSTICO: ÉXITO REPRODUCTIVO DE INMIGRANTES
-            // ========================================================
-            //
-            // Clasifica cada nacimiento según el historial real de
-            // migración de sus padres:
-            //
-            // - residente x residente
-            // - residente x inmigrante
-            // - inmigrante x inmigrante
-            //
-            // También mide candidatos y padres inmigrantes, incluyendo
-            // los que llegaron en ESTE mismo ciclo.
-            //
-
-            List<ImmigrantReproductiveRegionStatistics>
-                immigrantReproductiveStatistics =
-                    immigrantReproductiveSuccessCalculator.Calculate(
-                        cycle,
-                        newborns,
-                        state.Population,
-                        state.World,
-                        reproductiveCandidateIdsByRegion
-                    );
-
-
-            // ========================================================
-            // DIAGNÓSTICO: NACIMIENTOS POR REGIÓN
-            // ========================================================
-            //
-            // Este bloque NO modifica la simulación.
-            // Solamente cuenta en qué región nació cada descendiente
-            // durante el ciclo actual.
-            //
-
-            Dictionary<int, int> birthsByRegion =
-                state.World.Regions
-                    .ToDictionary(
-                        region =>
-                            region.Id,
-
-                        region =>
-                            0
-                    );
-
-
-            foreach (
-                Organism newborn
-                in newborns
-            )
-            {
-                birthsByRegion[
-                    newborn.RegionId
-                ]++;
-            }
-
-
-            // ========================================================
-            // DIAGNÓSTICO: PADRES QUE REALMENTE SE REPRODUJERON
-            // ========================================================
-            //
-            // Cada recién nacido ya conserva ParentAId y ParentBId.
-            // Por eso podemos identificar a los organismos que
-            // efectivamente produjeron descendencia sin tocar
-            // SexualReproductionSystem ni consumir números aleatorios.
-            //
-
-            HashSet<Guid> successfulParentIds =
-                newborns
-                    .SelectMany(
-                        newborn =>
-                            new Guid?[]
-                            {
-                                newborn.ParentAId,
-                                newborn.ParentBId
-                            }
-                    )
-                    .Where(
-                        parentId =>
-                            parentId.HasValue
-                    )
-                    .Select(
-                        parentId =>
-                            parentId!.Value
-                    )
-                    .ToHashSet();
-
-
-            Dictionary<int, List<Organism>>
-                successfulParentsByRegion =
-                    state.World.Regions
-                        .ToDictionary(
-                            region =>
-                                region.Id,
-
-                            region =>
-                                state.Population
-                                    .Where(
-                                        organism =>
-                                            organism.RegionId
-                                            ==
-                                            region.Id
-                                            &&
-                                            successfulParentIds.Contains(
-                                                organism.Id
-                                            )
-                                    )
-                                    .ToList()
-                        );
-
-
-            // ========================================================
-            // 10. DESCENDENCIA
-            // ========================================================
-
-            AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
-
-
-            // ========================================================
-            // DIAGNÓSTICO: MUERTES POR REGIÓN
-            // ========================================================
-            //
-            // Agrupamos los organismos muertos por la región donde
-            // se encontraban al final del ciclo, justo antes de
-            // eliminarlos de la población.
-            //
-            // No se ejecuta ninguna lógica adicional sobre ellos.
-            //
-
-            Dictionary<int, int> deathsByRegion =
-                state.World.Regions
-                    .ToDictionary(
-                        region =>
-                            region.Id,
-
-                        region =>
-                            0
-                    );
-
-
-            foreach (
-                Organism deadOrganism
-                in state.Population.Where(
-                    organism =>
-                        !organism.IsAlive
-                )
-            )
-            {
-                if (
-                    deathsByRegion.ContainsKey(
-                        deadOrganism.RegionId
-                    )
-                )
-                {
-                    deathsByRegion[
-                        deadOrganism.RegionId
-                    ]++;
-                }
-            }
-
-
-            // ========================================================
-            // 12. REMOVER MUERTOS
-            // ========================================================
-
-            int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
+            var (deaths, deathsByRegion) = StepStages.ClosePopulationWithRegions(
+                state, newborns, carcassSystem, populationAtStart, births);
 
 
             // ========================================================
@@ -994,44 +398,8 @@ public sealed class SimulationEngine
                     );
 
 
-            // ========================================================
-            // 14. ESPECIES
-            // ========================================================
-
-            if (
-                cycle
-                %
-                speciesDetectionInterval
-                ==
-                0
-            )
-            {
-                RefreshSpecies(state, speciesDetectionSystem, cycle);
-
-                _speciesHistoryTracker.RecordDetection(
-                    cycle:
-                        cycle,
-                    detectedSpecies:
-                        state.DetectedSpecies,
-                    simulationExtinct:
-                        state.Population.Count == 0
-                );
-
-
-                _presenter.Detector(cycle, state.DetectedSpecies.Count, speciesDetectionSystem.PendingCandidateCount);
-            }
-
-
-            if (
-                state.Population.Count == 0
-                &&
-                cycle % speciesDetectionInterval != 0
-            )
-            {
-                _speciesHistoryTracker.RecordSimulationExtinction(
-                    cycle
-                );
-            }
+            StepStages.UpdateSpecies(state, cycle, speciesDetectionInterval,
+                speciesDetectionSystem, _speciesHistoryTracker, _presenter);
 
 
             MorphologyDivergenceAnalysis?
@@ -2864,49 +2232,6 @@ public sealed class SimulationEngine
         return stepResult;
     }
 
-    private static (List<Organism> Newborns, int Births) Reproduce(
-        SexualReproductionSystem reproductionSystem,
-        List<Organism> population,
-        Worldd world,
-        double reproductionThreshold,
-        double reproductionCostPerParent,
-        double childInitialEnergy)
-    {
-        var newborns = reproductionSystem.Reproduce(
-            population,
-            world,
-            reproductionThreshold,
-            reproductionCostPerParent,
-            childInitialEnergy);
-
-        return (newborns, newborns.Count);
-    }
-
-    // Parent observations, when enabled, must finish before the append.
-    private static void AddNewbornsAndRegisterDeaths(
-        SimulationState state,
-        List<Organism> newborns,
-        CarcassSystem carcassSystem)
-    {
-        state.AddNewborns(newborns);
-
-        // Revisit deaths after movement and reproduction, before filtering.
-        RegisterDeaths(state, carcassSystem);
-    }
-
-    private static int ReplaceWithSurvivors(
-        SimulationState state,
-        int populationAtStart,
-        int births)
-    {
-        state.ReplacePopulation(
-            state.Population
-                .Where(organism => organism.IsAlive)
-                .ToList());
-
-        return populationAtStart + births - state.Population.Count;
-    }
-
     // Both scans are intentional. CarcassSystem deduplicates by organism ID
     // within a cycle, including kills already registered during feeding.
     private static void RegisterDeaths(SimulationState state, CarcassSystem carcassSystem)
@@ -2920,15 +2245,6 @@ public sealed class SimulationEngine
 
             carcassSystem.RegisterDeath(organism);
         }
-    }
-
-    private static void RefreshSpecies(
-        SimulationState state,
-        SpeciesDetectionSystem speciesDetectionSystem,
-        int cycle)
-    {
-        state.ReplaceDetectedSpecies(
-            speciesDetectionSystem.Detect(state.Population, cycle));
     }
 
     private SimulationStepResult RunFastExperimentTail(
@@ -2952,7 +2268,7 @@ public sealed class SimulationEngine
         // 9. REPRODUCCIÓN — MISMA LLAMADA DEL MOTOR NORMAL
         // ============================================================
 
-        var (newborns, births) = Reproduce(
+        var (newborns, births) = StepStages.Reproduce(
             reproductionSystem,
             state.Population,
             state.World,
@@ -2960,56 +2276,10 @@ public sealed class SimulationEngine
             config.ReproductionCostPerParent,
             config.ChildInitialEnergy);
 
+        int deaths = StepStages.ClosePopulation(state, newborns, carcassSystem, populationAtStart, births);
 
-        // ============================================================
-        // 10. DESCENDENCIA
-        // ============================================================
-
-        AddNewbornsAndRegisterDeaths(state, newborns, carcassSystem);
-
-
-        // ============================================================
-        // 12. REMOVER MUERTOS
-        // ============================================================
-
-        int deaths = ReplaceWithSurvivors(state, populationAtStart, births);
-
-
-        // ============================================================
-        // 14. ESPECIES — MISMA FRECUENCIA
-        // ============================================================
-
-        if (
-            cycle
-            %
-            config.SpeciesDetectionInterval
-            ==
-            0
-        )
-        {
-            RefreshSpecies(state, speciesDetectionSystem, cycle);
-
-            _speciesHistoryTracker.RecordDetection(
-                cycle:
-                    cycle,
-                detectedSpecies:
-                    state.DetectedSpecies,
-                simulationExtinct:
-                    state.Population.Count == 0
-            );
-        }
-
-
-        if (
-            state.Population.Count == 0
-            &&
-            cycle % config.SpeciesDetectionInterval != 0
-        )
-        {
-            _speciesHistoryTracker.RecordSimulationExtinction(
-                cycle
-            );
-        }
+        StepStages.UpdateSpecies(state, cycle, config.SpeciesDetectionInterval,
+            speciesDetectionSystem, _speciesHistoryTracker, presenter: null);
 
 
         // ============================================================
