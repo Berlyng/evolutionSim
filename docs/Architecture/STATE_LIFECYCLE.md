@@ -13,7 +13,7 @@ stateDiagram-v2
     Terminal --> Pausa: Reset con fábrica nueva
 ```
 
-CanStep exige CurrentCycle menor que Cycles y población no vacía. Step devuelve null si no puede avanzar. Si puede, calcula el siguiente índice y llama AdvanceTo una vez antes del avance ambiental. AdvanceTo admite igualdad y saltos positivos y rechaza retroceso. La llamada externa puede desacoplar World.Cycle y CurrentCycle (#20). El contador del mundo tiene además su propio AdvanceCycle. No se cambió ninguno.
+CanStep exige CurrentCycle menor que Cycles y población no vacía. En 8.1.7.1 el estado lee World.Cycle. El clima usa el índice local siguiente antes del avance del mundo. Los saltos directos se rechazan. Véase [autoridad temporal](TEMPORAL_AUTHORITY.md).
 
 Tick pausado devuelve null. Step manual deja el controlador pausado. ExecuteOneStep conserva el último resultado y detiene IsRunning al finalizar. Reset se admite también desde pausa y ejecución. Limpia LastResult e invoca la fábrica recibida. El aislamiento presupone que esa fábrica retorna otro motor. Una vista anterior conserva su estado original.
 

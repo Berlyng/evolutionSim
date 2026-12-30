@@ -33,33 +33,29 @@ public sealed class SimulationState
 
     internal void ReplaceDetectedSpecies(List<SpeciesCluster> species) => _detectedSpecies = species;
 
-    public int CurrentCycle
-    {
-        get;
-        private set;
-    }
+    public int CurrentCycle => World.Cycle;
 
     public SimulationState(
         Worldd world,
         List<Organism> population,
         List<SpeciesCluster> detectedSpecies)
     {
+        ArgumentNullException.ThrowIfNull(world);
         World = world;
+        world.BindToSimulation();
         _population = population;
         _detectedSpecies = detectedSpecies;
-        CurrentCycle = 0;
     }
 
+    /// <summary>Solo admite el ciclo actual. Para avanzar use SimulationEngine.Step.</summary>
     public void AdvanceTo(
         int cycle)
     {
-        if (cycle < CurrentCycle)
+        if (cycle != CurrentCycle)
         {
             throw new InvalidOperationException(
-                "Simulation cycle cannot move backwards."
+                "Use SimulationEngine.Step to advance the simulation."
             );
         }
-
-        CurrentCycle = cycle;
     }
 }

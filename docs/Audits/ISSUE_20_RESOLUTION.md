@@ -1,0 +1,5 @@
+# Resolución de #20
+
+Dos escrituras públicas permitían dejar los índices en 3/0 o 0/1 desde C0. Se conserva la firma de ambas y se rechaza el avance parcial en simulaciones vinculadas. El motor conserva el índice local del próximo ciclo y solo se almacena el reloj mundial. [Decisión y migración](../Architecture/TEMPORAL_AUTHORITY.md) · [Reproducción](../Testing/TEMPORAL_INTEGRITY.md).
+
+Base 5268ac2. Compilaciones Release de solución con WPF y Observe correctas. Pasaron 109 pruebas, incluidas las cinco largas, 25 referencias, presentación y aislamiento. Contra el binario anterior, semilla 42 C0–100 con límite 100, se registraron 43 diferencias normales y 12 rápidas de morfología #12. Control 98765 C1600 con 1971 individuos (369, 917, 685), dos especies y 688 valores #12. Se revisaron las rutas de cada diferencia, restringidas a medias y desviaciones de dimensiones y distancia media asignada en censos. Los tres CSV y la salida coincidieron. Sin cambios en valores predeterminados ni baselines.

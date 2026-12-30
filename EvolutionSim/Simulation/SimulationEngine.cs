@@ -253,10 +253,6 @@ public sealed class SimulationEngine
             cycle++
         )
         {
-            state.AdvanceTo(
-                cycle
-            );
-
             int populationAtStart =
                 state.Population.Count;
 

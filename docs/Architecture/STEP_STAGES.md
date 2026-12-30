@@ -4,7 +4,7 @@ SimulationEngine.Step mantiene CanStep, los ámbitos de acoplamiento, el reloj, 
 
 ```mermaid
 flowchart TD
- A[AdvanceTo y población inicial] --> B[AdvanceEnvironment]
+ A[Índice local y población inicial] --> B[AdvanceEnvironment]
  B --> C[Feed]
  C --> D[ApplyEnergyCosts y primer registro]
  D --> E[Move]
