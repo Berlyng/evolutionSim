@@ -1,0 +1,88 @@
+name: Medición manual
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Serie
+        type: choice
+        options: [short, scale, extended, stability]
+        required: true
+      seed:
+        description: Semilla
+        type: number
+        default: 42
+      cycles:
+        description: Ciclos para estabilidad (1 a 5000)
+        type: number
+        default: 1000
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      SUITE: ${{ inputs.suite }}
+      SEED: ${{ inputs.seed }}
+      CYCLES: ${{ inputs.cycles }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compilar
+        shell: pwsh
+        run: |
+          dotnet build EvolutionSim.slnx -c Release
+          if ($LASTEXITCODE) { exit 1 }
+          dotnet build tests/Observe -c Release -o "$env:RUNNER_TEMP/measure"
+      - name: Medir
+        shell: pwsh
+        run: |
+          $common=@{App="$env:RUNNER_TEMP/measure/Observe.dll"; OutputDir='results'; Revision=$env:GITHUB_SHA; Seed=[int]$env:SEED}
+          $run='./tests/Observe/Run-Benchmark.ps1'
+          switch ($env:SUITE) {
+            'short' { foreach ($m in 'normal','fast') { & $run @common -Mode $m -Repeat 5 } }
+            'scale' { foreach ($n in 100,500,1000,2500,5000,10000) { & $run @common -Population $n -Warm 0 -Seconds 90 } }
+            'extended' { dotnet test EvolutionSim.Tests -c Release --no-build --logger trx --results-directory results }
+            'stability' {
+              $c=[int]$env:CYCLES
+              if ($c -lt 1 -or $c -gt 5000) {throw 'Ciclos fuera del intervalo'}
+              & $run @common -Cycles $c -Sample 100 -Seconds 900
+            }
+          }
+      - name: Resumen
+        if: always()
+        shell: pwsh
+        run: |
+          "### Serie $env:SUITE" >> $env:GITHUB_STEP_SUMMARY
+          if (Test-Path results/runs.jsonl) {
+            Get-Content results/runs.jsonl | ForEach-Object {
+              $r=$_ | ConvertFrom-Json
+              "- $($r.mode) N=$($r.initial) C=$($r.cycles) $($r.total) s ($($r.stop))" >> $env:GITHUB_STEP_SUMMARY
+            }
+          }
+          if (Test-Path results/*.trx) {
+            Get-ChildItem results/*.trx | ForEach-Object {
+              $c=([xml](Get-Content $_.FullName -Raw)).TestRun.ResultSummary.Counters
+              "$($c.passed) / $($c.total) correctas" >> $env:GITHUB_STEP_SUMMARY
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mediciones
+          path: results/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Limpiar carpeta de compilación del job
+        if: always()
+        shell: pwsh
+        run: |
+          $temp=(Resolve-Path $env:RUNNER_TEMP).Path
+          $target=Join-Path $temp 'measure'
+          if ((Test-Path $target) -and (Resolve-Path $target).Path -eq $target) {
+            Remove-Item -LiteralPath $target -Recurse -Force
+          }

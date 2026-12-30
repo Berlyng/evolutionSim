@@ -1,4 +1,4 @@
-# EvolutionSim · Project Genesis 8.1.5
+# EvolutionSim · Project Genesis 8.1.6
 
 Simulación individual en .NET 10 con genoma heredable, clima, recursos, migración y detección de especies. La [fase 8.1.1](docs/Audits/PHASE_8_1_1_REPORT.md) separa seis proyecciones puras. Véanse [arquitectura](docs/Architecture/STATISTICS_PROJECTIONS.md) y [equivalencia](docs/Testing/PROJECTION_EQUIVALENCE.md). [Informe 8.0](docs/Audits/PHASE_8_0_AUDIT.md) · [Arquitectura](docs/Architecture/CURRENT_ARCHITECTURE.md) · [Modelo](docs/Science/CURRENT_EVOLUTION_MODEL.md) · [Hoja de ruta](docs/Genesis/ROADMAP.md)
 
@@ -9,6 +9,8 @@ La [fase 8.1.3](docs/Audits/PHASE_8_1_3_REPORT.md) centraliza los cambios de lis
 La [fase 8.1.4](docs/Audits/PHASE_8_1_4_REPORT.md) comparte cinco operaciones biológicas y conserva las observaciones de cada modo. Consulta los [recorridos](docs/Architecture/BIOLOGICAL_EXECUTION_PATHS.md) y la [comparación de trayectorias](docs/Testing/BIOLOGICAL_EQUIVALENCE.md).
 
 La [fase 8.1.5](docs/Audits/PHASE_8_1_5_REPORT.md) organiza el paso de simulación en [etapas explícitas](docs/Architecture/STEP_STAGES.md) desde el clima hasta el censo.
+
+La [validación 8.1.6](docs/Audits/PHASE_8_1_6_REPORT.md) incluye [instrucciones para compilar, probar, medir y regenerar gráficos](experiments/phase-8.1.6/README.md). Las campañas de rendimiento se ejecutan a petición.
 
 ## Caracterización 8.1.0
 

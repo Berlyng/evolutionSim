@@ -1,0 +1,324 @@
+{
+  "ms": 8911.26742875557,
+  "exclusive": [
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+ListWhereSelectIterator`2[System.__Canon,System.Guid].MoveNext",
+      "ms": 923.515,
+      "pct": 10.363
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+ListWhereIterator`1[System.__Canon].ToList",
+      "ms": 736.029,
+      "pct": 8.26
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_Size",
+      "ms": 705.204,
+      "pct": 7.914
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_Metabolism",
+      "ms": 700.98,
+      "pct": 7.866
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Collections.Generic.ArraySortHelper`1[System.Int32].IntroSort",
+      "ms": 522.116,
+      "pct": 5.859
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable.Average",
+      "ms": 371.507,
+      "pct": 4.169
+    },
+    {
+      "name": "UNMANAGED_CODE_TIME",
+      "ms": 321.817,
+      "pct": 3.611
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Buffer.BulkMoveWithWriteBarrier",
+      "ms": 269.569,
+      "pct": 3.025
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_ThermalTolerance",
+      "ms": 244.007,
+      "pct": 2.738
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.GenomeMorphologyMapper.Express",
+      "ms": 200.897,
+      "pct": 2.254
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Collections.Generic.Dictionary`2[EvolutionSim.Models.GenomeTraitId,System.Double].FindValue",
+      "ms": 193.19,
+      "pct": 2.168
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_MeatAdaptation",
+      "ms": 167.465,
+      "pct": 1.879
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_Speed",
+      "ms": 162.085,
+      "pct": 1.819
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_OptimalTemperature",
+      "ms": 155.337,
+      "pct": 1.743
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Collections.Generic.List`1[System.__Canon].AddWithResize",
+      "ms": 140.74,
+      "pct": 1.579
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable.Count",
+      "ms": 105.551,
+      "pct": 1.184
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Span`1[System.__Canon].CopyTo",
+      "ms": 92.449,
+      "pct": 1.037
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.GetTrait",
+      "ms": 88.273,
+      "pct": 0.991
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.SexualReproductionSystem+<>c__DisplayClass7_2.<Reproduce>b__0",
+      "ms": 88.063,
+      "pct": 0.988
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Ecology.FeedingSystem.Feed",
+      "ms": 86.058,
+      "pct": 0.966
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome..ctor",
+      "ms": 74.774,
+      "pct": 0.839
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable.ToList",
+      "ms": 74.284,
+      "pct": 0.834
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Buffer.MemmoveInternal",
+      "ms": 74.22,
+      "pct": 0.833
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Simulation.StepStages.CaptureEligibility",
+      "ms": 69.511,
+      "pct": 0.78
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.ThermalRegulationSelectionDiagnosticsCalculator.BuildCohort",
+      "ms": 65.731,
+      "pct": 0.738
+    }
+  ],
+  "inclusive": [
+    {
+      "name": "EvolutionSim!EvolutionSim.Simulation.SimulationEngine.Step",
+      "ms": 8911.267,
+      "pct": 100.0
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable.Average",
+      "ms": 2166.991,
+      "pct": 24.317
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+IEnumerableSelectIterator`2[System.__Canon,System.__Canon].ToList",
+      "ms": 1994.45,
+      "pct": 22.381
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable.ToList",
+      "ms": 1592.777,
+      "pct": 17.874
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+OrderedIterator`1[System.__Canon].ToList",
+      "ms": 1191.835,
+      "pct": 13.374
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.GenomeStructuralStatisticsCalculator.Calculate",
+      "ms": 1014.806,
+      "pct": 11.388
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+ListWhereIterator`1[System.__Canon].ToList",
+      "ms": 992.438,
+      "pct": 11.137
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Simulation.StepStages.Move",
+      "ms": 983.473,
+      "pct": 11.036
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+IteratorSelectIterator`2[System.__Canon,System.__Canon].ToArrayNoPresizing",
+      "ms": 945.496,
+      "pct": 10.61
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+IteratorSelectIterator`2[System.__Canon,System.__Canon].ToArray",
+      "ms": 945.496,
+      "pct": 10.61
+    },
+    {
+      "name": "System.Linq.il!System.Linq.Enumerable+ListWhereSelectIterator`2[System.__Canon,System.Guid].MoveNext",
+      "ms": 945.175,
+      "pct": 10.607
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.GenomeStructuralStatisticsCalculator+<>c__DisplayClass0_0.<Calculate>b__4",
+      "ms": 929.505,
+      "pct": 10.431
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.LocomotionSelectionDiagnosticsCalculator.Calculate",
+      "ms": 912.749,
+      "pct": 10.243
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.LocomotionSelectionDiagnosticsCalculator.BuildCohort",
+      "ms": 848.874,
+      "pct": 9.526
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_Metabolism",
+      "ms": 844.611,
+      "pct": 9.478
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Models.Genome.get_Size",
+      "ms": 823.275,
+      "pct": 9.239
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Ecology.FeedingSystem.Feed",
+      "ms": 786.316,
+      "pct": 8.824
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.MorphologyStatisticsCalculator.Calculate",
+      "ms": 766.744,
+      "pct": 8.604
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Collections.Generic.ArraySortHelper`1[System.Int32].Sort",
+      "ms": 609.246,
+      "pct": 6.837
+    },
+    {
+      "name": "System.Private.CoreLib.il!System.Collections.Generic.ArraySortHelper`1[System.Int32].IntroSort",
+      "ms": 607.235,
+      "pct": 6.814
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.FeedingSpecializationSelectionDiagnosticsCalculator.Calculate",
+      "ms": 581.764,
+      "pct": 6.528
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Ecology.MigrationSystem.Migrate",
+      "ms": 552.863,
+      "pct": 6.204
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.BodySizeSelectionDiagnosticsCalculator.Calculate",
+      "ms": 535.797,
+      "pct": 6.013
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.MorphologyStatisticsCalculator.CalculateChannels",
+      "ms": 533.694,
+      "pct": 5.989
+    },
+    {
+      "name": "EvolutionSim!EvolutionSim.Evolution.ThermalRegulationSelectionDiagnosticsCalculator.Calculate",
+      "ms": 523.131,
+      "pct": 5.87
+    }
+  ],
+  "groups": [
+    {
+      "name": "Estadísticas",
+      "ms": 5009.02,
+      "pct": 56.21
+    },
+    {
+      "name": "Move",
+      "ms": 983.473,
+      "pct": 11.036
+    },
+    {
+      "name": "Otros",
+      "ms": 982.358,
+      "pct": 11.024
+    },
+    {
+      "name": "Feed",
+      "ms": 474.096,
+      "pct": 5.32
+    },
+    {
+      "name": "ObserveParents",
+      "ms": 353.525,
+      "pct": 3.967
+    },
+    {
+      "name": "CaptureEligibility",
+      "ms": 320.745,
+      "pct": 3.599
+    },
+    {
+      "name": "ApplyEnergyCosts",
+      "ms": 314.325,
+      "pct": 3.527
+    },
+    {
+      "name": "Reproduce",
+      "ms": 221.767,
+      "pct": 2.489
+    },
+    {
+      "name": "UpdateSpecies",
+      "ms": 129.984,
+      "pct": 1.459
+    },
+    {
+      "name": "ClosePopulationWithRegions",
+      "ms": 97.55,
+      "pct": 1.095
+    },
+    {
+      "name": "Salida",
+      "ms": 10.269,
+      "pct": 0.115
+    },
+    {
+      "name": "Trackers",
+      "ms": 8.086,
+      "pct": 0.091
+    },
+    {
+      "name": "AdvanceEnvironment",
+      "ms": 6.068,
+      "pct": 0.068
+    }
+  ]
+}

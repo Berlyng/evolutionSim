@@ -1,0 +1,25 @@
+42-normal Rows=1001 Differences=450 CSV=equal
+42-fast Rows=1001 Differences=0 CSV=equal
+C1000 N=4467 Species=1
+States=1001
+123-normal Rows=1001 Differences=468 CSV=equal
+123-fast Rows=1001 Differences=0 CSV=equal
+C1000 N=2082 Species=1
+States=1001
+2026-normal Rows=1001 Differences=430 CSV=equal
+2026-fast Rows=1001 Differences=0 CSV=equal
+C1000 N=1587 Species=1
+States=1001
+9999-normal Rows=1001 Differences=483 CSV=equal
+9999-fast Rows=1001 Differences=0 CSV=equal
+C1000 N=12120 Species=1
+States=1001
+123456-normal Rows=1001 Differences=477 CSV=equal
+123456-fast Rows=1001 Differences=0 CSV=equal
+C1000 N=8128 Species=1
+States=1001
+98765-normal Rows=1601 Differences=692 CSV=equal
+98765-fast Rows=1601 Differences=0 CSV=equal
+C1000 N=2625 Species=1
+C1600 N=1971 Species=2
+States=1601

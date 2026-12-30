@@ -15,7 +15,7 @@
 | 18 | Exploración, colonización e interacción entre civilizaciones. |
 | 19 | Detectar hitos, exportar datos y cronologías, escribir guiones trazables e integrar ElevenLabs, Higgsfield y FFmpeg. |
 
-La autorización actual llega a [8.1.5](../Audits/PHASE_8_1_5_REPORT.md), modularización gradual de Step. La fase 8.1.6 queda pendiente de autorización independiente.
+La autorización actual llega a [8.1.6](../Audits/PHASE_8_1_6_REPORT.md), validación integral, rendimiento y escalabilidad. Las correcciones de 8.1.7 requieren autorización independiente.
 
 ## Desglose de 8.1
 

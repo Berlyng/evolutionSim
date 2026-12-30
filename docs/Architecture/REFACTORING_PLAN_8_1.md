@@ -24,3 +24,7 @@ Se centralizaron las mutaciones de listas del motor y se migró la lectura del p
 ## Fase 8.1.4
 
 La unificación incremental cubre reproducción, incorporación, registro, supervivencia y censo. Se mantienen dos orquestaciones. La modularización requiere autorización independiente. [Evidencia](../Testing/BIOLOGICAL_EQUIVALENCE.md).
+
+## Fases 8.1.5 y 8.1.6
+
+Las [etapas](STEP_STAGES.md) quedaron integradas mediante #24. La [evaluación](../Audits/PHASE_8_1_6_REPORT.md) conserva los contratos y documenta los [costes dominantes](PERFORMANCE_BOTTLENECKS.md). No se aplicaron optimizaciones ni correcciones científicas.

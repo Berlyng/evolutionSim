@@ -1,0 +1,10 @@
+{"count":1,"alternate":false,"init":0.0027466,"total":0.3093464,"retained":351584,"checks":45}
+{"count":1,"alternate":true,"init":0.0028902,"total":0.3263763,"retained":351584,"checks":45}
+{"count":2,"alternate":false,"init":0.0057626,"total":0.4716747,"retained":370888,"checks":75}
+{"count":2,"alternate":true,"init":0.0055081,"total":0.4786223,"retained":722400,"checks":75}
+{"count":4,"alternate":false,"init":0.0091445,"total":0.6414507,"retained":370904,"checks":135}
+{"count":4,"alternate":true,"init":0.0108373,"total":0.9063186,"retained":1454200,"checks":135}
+{"count":8,"alternate":false,"init":0.021240099999999998,"total":1.5738822,"retained":377328,"checks":255}
+{"count":8,"alternate":true,"init":0.020822099999999996,"total":1.2131025,"retained":2887504,"checks":255}
+{"count":16,"alternate":false,"init":0.030791300000000004,"total":1.9779671,"retained":383096,"checks":495}
+{"count":16,"alternate":true,"init":0.047671,"total":2.0584488,"retained":5766696,"checks":495}
