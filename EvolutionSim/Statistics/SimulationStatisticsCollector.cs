@@ -42,6 +42,25 @@ public static class SimulationStatisticsCollector
                     patch.Plants.RootBiomass
             );
 
+        // Population == 0 indica ausencia de muestra, no medias observadas.
+        // Los recursos y los eventos del ciclo mantienen sus valores reales.
+        if (count == 0)
+        {
+            return new SimulationSnapshot(
+                Cycle: cycle, Population: 0, Births: births, Deaths: deaths,
+                PlantBiomass: totalPlantBiomass, SeedBank: totalSeedBank,
+                RootBiomass: totalRootBiomass, PlantsConsumed: plantsConsumed,
+                AverageSpeed: 0, AverageSize: 0, AverageMetabolism: 0,
+                SpeedStdDev: 0, SizeStdDev: 0, MetabolismStdDev: 0,
+                MinSpeed: 0, MaxSpeed: 0, MinSize: 0, MaxSize: 0,
+                MinMetabolism: 0, MaxMetabolism: 0,
+                AverageEnergy: 0, AverageMaxEnergy: 0,
+                AverageFoodEfficiency: 0, AveragePhysicalPerformance: 0,
+                AverageAbsorptionCapacity: 0, AverageBasalMetabolicCost: 0,
+                AverageActivityCost: 0, AverageEnergyCost: 0,
+                AverageAge: 0, AverageGeneration: 0, MaxGeneration: 0);
+        }
+
 
         //
         // ======================================
