@@ -1,0 +1,10 @@
+# Memoria
+
+En C1000 la asignación media acumulada es 17441,26 MB normal y 5914,50 MB rápida. Los picos residentes máximos fueron 77,93 y 75,99 MB. [Detalle por ciclo y organismo](../../experiments/phase-8.1.6/summaries/series.csv). El cociente por organismo usa exposiciones al inicio de cada paso, no la población final.
+
+Un EventListener independiente escuchó GCAllocationTick durante C150 sin calentamiento. El evento atribuye intervalos de asignación al tipo observado. Puede sobrerrepresentar tipos regulares e incluye actividad del propio listener. No mide objetos retenidos. [Muestra normal](../../experiments/phase-8.1.6/memory/alloc-normal.json) y [rápida](../../experiments/phase-8.1.6/memory/alloc-fast.json).
+
+- En normal se muestrearon 2028,70 MB, encabezados por MorphologyProfile (677,82), Double[] (274,52) y Organism[] (217,09). Organism.Morphology vuelve a invocar GenomeMorphologyMapper.Express al consultar la propiedad. Investigar cuántas lecturas repite cada cálculo antes de proponer reutilización.
+- En rápido se muestrearon 741,07 MB. Destacan el enumerador de parches (115,76) y Organism[] (104,47). El bloque Move asignó 483,53 MB en la copia instrumentada. Las dos fuentes no son sumables.
+- ToList, ToArray, GroupBy, OrderBy, Where y Select crean estructuras intermedias, iteradores, arrays y claves. Los conjuntos de padres y candidatos y las entradas de diccionario genético aparecen en los perfiles. Los totales por tipo no separan los sitios de construcción de DTO, cadenas y registros.
+- Se reemplaza la lista viva al cerrar el paso. Un consumidor puede retener la anterior y sus muertos. La vista viva no hace copias profundas. Los históricos guardan observaciones y eventos, y los observadores canónicos de prueba conservan identificadores. Por eso se evita Observer en las series largas. Los reinicios funcionales se probaron sin demostrar ausencia de retención por raíces externas. Sin análisis de raíces o instantáneas comparables tras múltiples reinicios no se certifica ausencia de fugas.

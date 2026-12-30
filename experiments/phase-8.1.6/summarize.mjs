@@ -81,3 +81,45 @@ if(seeds.length){
   const gaps=seeds.map(r=>[r.seed,...[0,1,2].map(i=>r.samples.filter((t,j)=>t.regions[i]===0&&(j===0||r.samples[j-1].regions[i]>0)).length)])
   writeFileSync('summaries/gaps.csv','seed,region0,region1,region2\n'+gaps.join('\n')+'\n')
 }
+
+// Comparaciones categóricas sin interpolar entre componentes.
+function bars(id,title,unit,labels,series,source){
+  const h=128+labels.length*34
+  const max=Math.max(...series.flatMap(s=>s.values),1)
+  let body='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 '+h+'" font-family="Segoe UI, sans-serif" fill="#142f42"><rect width="950" height="'+h+'" fill="white"/>'
+  const text=(x,y,s,color='#142f42',size=13)=>{body+='<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'">'+esc(s)+'</text>'}
+  text(18,28,title,'#142f42',19)
+  text(18,52,unit)
+  series.forEach((s,j)=>text(410+j*145,52,s.name,colors[j]))
+  labels.forEach((label,i)=>{
+    const y=73+i*34
+    text(18,y+13,label)
+    series.forEach(({values},j)=>{
+      const length=values[i]*590/max
+      body+='<rect x="251" y="'+(y+j*13)+'" width="'+length+'" height="11" fill="'+colors[j]+'"/>'
+      text(257+length,y+10+j*13,values[i].toFixed(2),colors[j],11)
+    })
+  })
+  text(18,h-10,'Fuente · experiments/phase-8.1.6/'+source,'#142f42',12)
+  writeFileSync('summaries/'+id+'.svg',body+'</svg>\n')
+}
+const modes=['normal','fast'],titles=['Normal','Rápido']
+if(seeds.length)bars('gaps','Inicio de intervalos vacíos · rápido C5000','Episodios observados cada 250 ciclos',['Valle','Bosque','Llanura'],
+  [{name:'6 semillas',values:[0,1,2].map(i=>seeds.reduce((n,r)=>n+r.samples.filter((t,j)=>!t.regions[i]&&(!j||r.samples[j-1].regions[i])).length,0))}],'long/runs.jsonl')
+for(const kind of ['cpu','stages']){
+  if(!existsSync(kind+'/normal.json'))continue
+  const data=modes.map(m=>JSON.parse(readFileSync(kind+'/'+m+'.json','utf8')))
+  const groups=data.map(d=>kind==='cpu'?Object.fromEntries(d.groups.map(v=>[v.name,v.pct])):Object.fromEntries(Object.entries(d.Totals).map(([k,v])=>[k,1000*v[0]/d.Frequency])))
+  const labels=[...new Set(groups.flatMap(Object.keys))]
+  bars(kind,kind==='cpu'?'Tiempo muestreado dentro de Step · 30 + 150 ciclos, semilla 42':'Tiempo por bloque · C150, semilla 42, instrumentado',
+    kind==='cpu'?'% por primera categoría reconocida':'ms acumulados',labels,titles.map((name,j)=>({name,values:labels.map(k=>groups[j][k]??0)})),kind+'/{normal,fast}.json')
+  if(kind==='stages'){
+    const rows=['mode,block,calls,ms,pct,allocated']
+    data.forEach((d,j)=>{
+      const sum=Object.values(d.Totals).reduce((s,v)=>s+v[0],0)
+      for(const [key,[ticks,bytes,calls]] of Object.entries(d.Totals))
+        rows.push([modes[j],key,calls,round(ticks*1000/d.Frequency),round(ticks*100/sum),bytes])
+    })
+    writeFileSync('summaries/stages.csv',rows.join('\n')+'\n')
+  }
+}
