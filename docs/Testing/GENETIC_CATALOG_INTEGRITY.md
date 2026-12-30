@@ -1,0 +1,7 @@
+# Pruebas del catálogo
+
+Se reprodujo en un proceso externo por revisión, contra 5268ac2 y ad9808c. Para cada orden se guardó el primer elemento del array recuperado por conversión, se asignó el segundo, se leyó Size en lugar de Speed y se restauró en finally. El proceso terminó sin compartir memoria con las pruebas.
+
+CatalogIntegrityTests comprueba sin escribir en el catálogo que desaparecen los casts, que una copia modificada no afecta al original y que se conservan los once IDs, sus definiciones y las referencias compartidas. El caso de almacenamiento fallaba antes del cambio. La segunda prueba reconstruye las decisiones de 32 recombinaciones y mutaciones con semilla 42, verifica las distancias sin tolerancia y el siguiente sorteo. Los casos de genética estructural y motores intercalados siguen activos.
+
+Ejecutar `dotnet test EvolutionSim.Tests -c Release --filter "FullyQualifiedName~CatalogIntegrityTests|FullyQualifiedName~GenomeTests|FullyQualifiedName~MixedModeTests"`. Para medir, compilar tests/CatalogProbe en Release contra cada biblioteca de producción y ejecutar el DLL en procesos alternados. Usa 10000 operaciones de calentamiento por delegado, suma de control, Stopwatch y bytes del hilo. El acceso suma tres Count y el recorrido suma las longitudes de los once nombres. El JIT puede especializar estas operaciones, por lo que los nanosegundos no deben generalizarse al ciclo completo.

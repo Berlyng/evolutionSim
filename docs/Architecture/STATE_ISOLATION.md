@@ -11,3 +11,7 @@ No hubo contaminación observada entre motores independientes en las [pruebas in
 - Dos estados construidos manualmente con la misma lista o mundo, dos controladores que reciben el mismo motor o clientes con referencias a organismos pueden observar mutaciones ajenas. El contrato de identidad conserva esos alias.
 
 Antes de múltiples planetas deben tener propietario explícito los recursos, relojes, flujos aleatorios, catálogos, canales de salida e identificadores de mundo. Deben definirse cruces entre mundos, límites de concurrencia y reproducibilidad. No se implementó comunicación ni ejecución paralela.
+
+## Estado tras 8.1.7.2
+
+Los defectos históricos anteriores se reproducen en sus respectivas bases. [#20](TEMPORAL_AUTHORITY.md) impide el avance parcial de relojes y [#19](GENETIC_CATALOG_IMMUTABILITY.md) protege los órdenes compartidos incluso ante conversiones públicas. No se aíslan referencias cedidas explícitamente entre motores y no se garantiza ejecución concurrente.
